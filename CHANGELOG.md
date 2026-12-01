@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries are generated from
 [Conventional Commits](https://www.conventionalcommits.org/) by release-please and reviewed by a human.
 
+## [0.3.3](https://github.com/Panacota96/rv-mailauth/compare/v0.3.2...v0.3.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump curve25519-dalek to 5.1.0 for RUSTSEC-2026-0620 ([#20](https://github.com/Panacota96/rv-mailauth/issues/20)) ([590200d](https://github.com/Panacota96/rv-mailauth/commit/590200d0dc5653a11f368007986b9aa1e3be2219))
+
 ## [0.3.2](https://github.com/Panacota96/rv-mailauth/compare/v0.3.1...v0.3.2) (2026-11-25)
 
 
