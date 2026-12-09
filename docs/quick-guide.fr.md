@@ -59,7 +59,7 @@ L'ouverture d'un message après l'exécution est écrite dans le journal de cons
 | **Parcourir…** à côté de **Dossier de sortie** | Choisit où sont écrits `logs/` et `reports/` (par défaut `rakvor-out`). | Rien avant l'exécution : le dossier utilisé est consigné dans `environment.json` |
 | **Expert** et **Référence du dossier** (champs de texte) | Le nom de l'expert (par défaut votre utilisateur Windows) et une référence d'affaire facultative. | Rien avant l'exécution : l'expert est écrit dans chaque entrée d'audit et chaque rapport, la référence sur les rapports |
 | **Fiche de possession** | Le modèle de la fiche de traçabilité : Colombie (Fiscalía) ou France (scellé) ; une copie en anglais est toujours ajoutée. | `ui_jurisdiction_changed` |
-| **Horodatage qualifié** (case et adresse) | Coché par défaut. Demande à l'autorité RFC 3161 de cette adresse d'horodater le journal d'audit. | `ui_timestamp_changed` |
+| **Horodatage de confiance** (case et adresse) | Coché par défaut. Demande à l'autorité RFC 3161 de cette adresse d'horodater le journal d'audit. | `ui_timestamp_changed` |
 | **Parcourir…** à côté de **Certificat de signature (.p12/.pfx)** | Choisit votre certificat. Chaque rapport PDF est alors signé avec lui. Saisissez le **Mot de passe du certificat** dans le champ en dessous. Le mot de passe est gardé en mémoire uniquement et n'est jamais journalisé. | `ui_signing_certificate_changed` (le chemin seulement) |
 | **Parcourir…** à côté de **Fichier de clés DKIM** | Choisit le fichier de clés (tel que l'écrit `keys import`, Tâche 6) dont les clés publiques vérifient hors ligne les signatures DKIM et ARC. Sans lui, les signatures sont `DKIM_KEY_NOT_AVAILABLE` (une divergence de l'empreinte du corps est quand même détectée). | `ui_dkim_keys_changed` |
 | **Interroger les clés DNS d'aujourd'hui (preuve plus faible)** | Décoché par défaut. Cherche dans le DNS d'aujourd'hui les clés absentes du fichier de clés. Chaque requête est auditée et chaque résultat qui en dépend est signalé `DKIM_KEY_FROM_CURRENT_DNS`. | `ui_online_dns_changed` |
@@ -75,7 +75,7 @@ L'ouverture d'un message après l'exécution est écrite dans le journal de cons
 | **ID des éléments** (panneau de résultat) | Après une exécution dans un dossier de l'affaire, liste l'identifiant de chaque élément (E0001…) et son contrôle avec le registre. Lecture seule. | Rien |
 | **Avertissements** (panneau de résultat) | Liste les erreurs rencontrées pendant l'exécution. Lecture seule. | Rien ici : l'exécution journalise chaque erreur comme `item_error` |
 
-Malgré son libellé, cet horodatage n'est qualifié au sens d'eIDAS que si l'adresse est celle d'un prestataire de
+Cet horodatage n'est qualifié au sens d'eIDAS que si l'adresse est celle d'un prestataire de
 services de confiance qualifié (QTSP) inscrit sur une liste de confiance de l'UE ; l'adresse par défaut (DigiCert) ne
 l'est pas.
 

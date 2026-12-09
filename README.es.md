@@ -16,8 +16,9 @@
 
 RV MailAuth busca **señales** de que un correo se modificó después de enviarse, o de que no es lo que dice ser. Nunca
 dice "auténtico" ni "falsificado": cada hallazgo indica lo que muestra **y lo que no demuestra**, y cada paso se
-escribe en un log de auditoría a prueba de manipulaciones. Es una herramienta de análisis de Rakvor: en un caso,
-rv-hashinv registra la evidencia y rv-mailauth vuelve a verificar cada archivo contra ese registro antes de analizarlo.
+escribe en un log de auditoría encadenado, cuya verificación detecta una entrada editada, borrada o reordenada. Es una herramienta de análisis de
+Rakvor: en un caso, rv-hashinv registra la evidencia y rv-mailauth vuelve a verificar cada archivo contra ese
+registro antes de analizarlo.
 
 ![Ventana principal tras una ejecución de la evidencia de muestra](docs/images/gui-main.png)
 
