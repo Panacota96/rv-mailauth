@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries are generated from
 [Conventional Commits](https://www.conventionalcommits.org/) by release-please and reviewed by a human.
 
+## [0.3.4](https://github.com/Panacota96/rv-mailauth/compare/v0.3.3...v0.3.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **core:** compare log paths case-insensitively on Windows (R-047) ([#28](https://github.com/Panacota96/rv-mailauth/issues/28)) ([445ca52](https://github.com/Panacota96/rv-mailauth/commit/445ca520a2b6299f54111ef4eb77f52a52243890))
+* **gui:** open links in the browser ([#26](https://github.com/Panacota96/rv-mailauth/issues/26)) ([394ebda](https://github.com/Panacota96/rv-mailauth/commit/394ebdadd1ac310c5ed960bb30216e8c6c5c7934))
+
 ## [0.3.3](https://github.com/Panacota96/rv-mailauth/compare/v0.3.2...v0.3.3) (2026-12-08)
 
 
