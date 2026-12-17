@@ -9,6 +9,24 @@ derecha) cambia todas las etiquetas a la vez y es independiente del idioma de lo
 
 ![Ventana principal tras una ejecución de la evidencia de muestra con SHA-256 + BLAKE3, el archivo de claves de muestra y un dominio propio](images/gui-main.png)
 
+## Cómo usar
+
+Pulse **Cómo usar** en la barra superior para consultar la ayuda de la pantalla actual. En el panel puede alternar entre el formulario de revisión y el visor de mensajes. **Abrir la guía** abre la guía local. Vuelva con **Cerrar** o Esc.
+
+Pase el puntero sobre un control para ver su función. Un asterisco indica los campos obligatorios. Un caso puede aportar la lista de pruebas y la ubicación de salida. Crear un caso también requiere su identificador. La [guía rápida](quick-guide.es.md) incluye las mismas descripciones, valores predeterminados y reglas de validación.
+
+Las acciones de ayuda previas a una ejecución pasan a su registro de auditoría. Tras obtener resultados, pasan al registro de revisión. (`ui_help_opened`, `ui_help_screen_selected`, `ui_help_guide_opened`, `ui_help_closed`)
+
+```mermaid
+flowchart LR
+    A["Cómo usar"] --> B["Para qué sirve esta pantalla"]
+    B --> C["Pasos"]
+    B --> D["Campos y botones"]
+    B --> E["Qué escribe y muestra"]
+    B --> F["Abrir la guía"]
+    F --> G["docs/quick-guide.es.md"]
+```
+
 ## Flujo de trabajo
 
 ```mermaid

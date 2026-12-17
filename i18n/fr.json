@@ -467,6 +467,453 @@
     "item_findings": "Constats",
     "shows": "Montre",
     "not_proves": "Ne prouve pas",
-    "no_findings": "Aucun constat."
+    "no_findings": "Aucun constat.",
+    "remove_mark": "x",
+    "md5": "md5",
+    "sha1": "sha1",
+    "sha256": "sha256",
+    "sha512": "sha512",
+    "sha3-256": "sha3-256",
+    "blake3": "blake3",
+    "tsa_url": "Adresse de la TSA"
+  },
+  "help": {
+    "panel": {
+      "open": "Mode d'emploi",
+      "open_tip": "Aide de cet écran : à quoi il sert, les étapes, chaque champ (obligatoire ou facultatif) et ce qu'il écrit.",
+      "title": "Mode d'emploi",
+      "close": "Fermer",
+      "screens": "Écran :",
+      "purpose": "À quoi sert cet écran",
+      "steps": "Étapes",
+      "fields": "Champs et boutons",
+      "required_note": "Les champs marqués * sont obligatoires. Survolez un champ de la fenêtre pour voir ce qu'il signifie.",
+      "col_field": "Champ (tel qu'affiché)",
+      "col_meaning": "Ce qu'il signifie",
+      "col_required": "Obligatoire ?",
+      "col_input": "Quoi saisir",
+      "col_validation": "Invalide si",
+      "yes": "Obligatoire",
+      "no": "Facultatif",
+      "button": "Bouton",
+      "default": "par défaut : %{value}",
+      "outputs": "Ce qu'il écrit et affiche",
+      "read_only": "Les éléments de preuve ne sont jamais modifiés : les outils Rakvor les lisent seulement. Chaque résultat est un signal, pas un verdict : il dit ce qui a été observé, pas ce que cela prouve.",
+      "guide": "Guide complet (français)",
+      "guide_file": "quick-guide.fr.md",
+      "guide_open": "Ouvrir le guide",
+      "guide_missing": "Introuvable à côté de ce programme (copie portable ou version de développement) : voir docs/quick-guide.fr.md dans le zip de la version ou le dépôt.",
+      "escape": "La touche Échap ferme aussi ce panneau."
+    },
+    "main": {
+      "title": "Examen du courrier",
+      "purpose": "Examinez les fichiers .eml, .msg et .mbox pour relever des indices sur les signatures, le routage et les usurpations. Une signature DKIM valide ne permet pas d'identifier l'auteur.",
+      "steps": [
+        "Ajoutez des fichiers ou des dossiers, déposez-les ici ou utilisez une affaire avec des éléments enregistrés.",
+        "Sélectionnez un ou deux algorithmes de hachage. Vérifiez la langue des rapports, le dossier de sortie et les paramètres de confiance.",
+        "Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées.",
+        "Cliquez sur Lancer l'analyse, puis sur Ouvrir dans la ligne d'un message pour examiner les constats."
+      ],
+      "outputs": [
+        "Dans le dossier de sortie, logs/RUN-ID/ contient audit.jsonl, hashes.csv et environment.json. Consultez statistics.LANG.html dans reports/RUN-ID/ et les sorties individuelles dans items/.",
+        "Les dossiers de messages sous items/ peuvent contenir headers.json et dkim.json. Les dossiers de boîtes aux lettres incluent mbox_index.json. Les rapports individuels incluent technical.json et summary.json.",
+        "Dans une affaire, logs/ et reports/ se trouvent dans runs/rv-mailauth/RUN-ID/. MailAuth compare les éléments au registre sans les y inscrire.",
+        "Une vérification réussie du journal n'a trouvé aucune entrée modifiée, supprimée ou réordonnée. La détection d'une troncature ou d'une réécriture complète exige un ancrage externe."
+      ],
+      "field": {
+        "ui_lang": {
+          "meaning": "Change la langue de la fenêtre et de l'aide, indépendamment de celle des rapports.",
+          "input": "Choisissez English, Español ou Français.",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "evidence": {
+          "meaning": "Fichiers et dossiers à examiner. Si un dossier d'affaire est renseigné et que la liste est vide, l'application utilise les chemins du registre.",
+          "input": "Ajoutez des fichiers ou des dossiers à la liste, ou renseignez un dossier d'affaire.",
+          "required": "yes",
+          "validation": "Sans dossier d'affaire, une liste vide désactive Lancer l'analyse. Si le registre de l'affaire est vide, ajoutez au moins un élément. Un chemin inaccessible ou non pris en charge provoque une erreur à la collecte des entrées.",
+          "default": ""
+        },
+        "add_files": {
+          "meaning": "Ajoute les fichiers sélectionnés à la liste des éléments.",
+          "input": "Sous Windows, choisissez un ou plusieurs fichiers dans le sélecteur.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "add_folder": {
+          "meaning": "Ajoute le dossier sélectionné à la liste des éléments.",
+          "input": "Sous Windows, choisissez un dossier dans le sélecteur.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "evidence_path": {
+          "meaning": "Permet de saisir ou de coller le chemin d'un fichier ou d'un dossier.",
+          "input": "Saisissez un chemin, puis appuyez sur Entrée ou cliquez sur Ajouter le chemin.",
+          "required": "no",
+          "default": "Vide",
+          "validation": ""
+        },
+        "add_path": {
+          "meaning": "Ajoute le chemin saisi à la liste des éléments.",
+          "input": "Cliquez après avoir saisi un chemin. Si le champ est vide, le bouton est sans effet.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "remove_input": {
+          "meaning": "Retire une entrée de la liste sans supprimer le fichier ni le dossier.",
+          "input": "Cliquez sur le x à côté de l'entrée.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "subfolders": {
+          "meaning": "Inclut les sous-dossiers lors de la collecte des fichiers dans un dossier d'entrée.",
+          "input": "Cochez la case pour inclure les sous-dossiers. Décochez-la pour vous limiter aux fichiers du premier niveau.",
+          "required": "no",
+          "default": "Cochée",
+          "validation": ""
+        },
+        "case_dir": {
+          "meaning": "Rattache l'exécution à une affaire et fixe l'emplacement de sortie. RV Hub peut renseigner ce champ.",
+          "input": "Saisissez un chemin et quittez le champ pour l'appliquer, ou utilisez Parcourir sous Windows. Pour une nouvelle affaire, renseignez aussi Référence du dossier.",
+          "required": "no",
+          "default": "Vide",
+          "validation": "Une nouvelle affaire exige un identifiant. Une affaire existante est refusée si son journal ou son registre est invalide, ou si l'identifiant saisi diffère de celui enregistré."
+        },
+        "browse_case": {
+          "meaning": "Ouvre le sélecteur du dossier d'affaire.",
+          "input": "Sous Windows, sélectionnez un dossier.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "hashes": {
+          "meaning": "Définit les empreintes à calculer pour chaque fichier. Dans une affaire, l'application peut ajouter ou remplacer un algorithme pour comparer les empreintes avec celles du registre.",
+          "input": "Sélectionnez un ou deux algorithmes. La case sha256 est cochée au démarrage.",
+          "required": "yes",
+          "validation": "La dernière case cochée ne peut pas être décochée. Lorsque deux cases sont cochées, les autres sont désactivées.",
+          "default": ""
+        },
+        "md5": {
+          "meaning": "Calcule l'empreinte md5 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "sha1": {
+          "meaning": "Calcule l'empreinte sha1 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "sha256": {
+          "meaning": "Calcule l'empreinte sha256 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Cochée",
+          "validation": ""
+        },
+        "sha512": {
+          "meaning": "Calcule l'empreinte sha512 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "sha3_256": {
+          "meaning": "Calcule l'empreinte sha3-256 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "blake3": {
+          "meaning": "Calcule l'empreinte blake3 de chaque fichier.",
+          "input": "Cochez ou décochez la case dans la limite d'un ou deux algorithmes.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "report_lang": {
+          "meaning": "Détermine les langues des statistiques, des analyses techniques et des synthèses. La fiche de chaîne de conservation suit la juridiction.",
+          "input": "Choisissez English, Español, Français ou Les trois (EN + ES + FR).",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "out_dir": {
+          "meaning": "Indique où écrire les journaux et les rapports. Si un dossier d'affaire est renseigné, l'application remplit et verrouille ce champ.",
+          "input": "Sans affaire, saisissez ou sélectionnez un dossier accessible en écriture. La valeur initiale est rakvor-out.",
+          "required": "yes",
+          "validation": "Sans dossier d'affaire, un chemin vide désactive Lancer l'analyse. L'exécution échoue si le dossier n'est pas accessible en écriture.",
+          "default": ""
+        },
+        "browse_out": {
+          "meaning": "Ouvre le sélecteur du dossier de sortie pour une exécution hors affaire.",
+          "input": "Sous Windows, sélectionnez un dossier. Le bouton est masqué lorsqu'un dossier d'affaire est renseigné.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "examiner": {
+          "meaning": "Identifie l'examinateur dans le journal d'audit et les rapports.",
+          "input": "Saisissez un nom. Si le champ est vide, l'application reprend le nom d'utilisateur du système.",
+          "required": "no",
+          "default": "Nom d'utilisateur du système",
+          "validation": ""
+        },
+        "case_id": {
+          "meaning": "Ajoute la référence de l'affaire aux rapports. Pour une nouvelle affaire, elle est enregistrée dans case.json.",
+          "input": "Saisissez un identifiant pour créer une affaire. Une affaire existante fournit son identifiant enregistré et refuse un identifiant différent.",
+          "required": "no",
+          "default": "Vide (nécessaire uniquement pour créer une affaire)",
+          "validation": "Une nouvelle affaire est refusée sans identifiant. Une affaire existante est refusée si l'identifiant saisi diffère de celui enregistré."
+        },
+        "jurisdiction": {
+          "meaning": "Sélectionne la fiche de chaîne de conservation. Pour la Colombie, elle est produite en espagnol et en anglais. Pour la France, elle est produite en français et en anglais. Une affaire existante utilise sa juridiction enregistrée.",
+          "input": "Choisissez Colombie (Fiscalía) ou France (scellé).",
+          "required": "no",
+          "default": "Colombie (Fiscalía)",
+          "validation": ""
+        },
+        "tsa": {
+          "meaning": "Demande un horodatage RFC 3161 de la dernière empreinte de la chaîne d'audit après les rapports par élément et avant le rapport statistique.",
+          "input": "Cochez la case pour demander l'horodatage. Décochez-la pour omettre la requête.",
+          "required": "no",
+          "default": "Cochée",
+          "validation": ""
+        },
+        "tsa_url": {
+          "meaning": "Indique l'adresse à laquelle envoyer la requête d'horodatage. En cas d'échec de la requête, l'horodatage reste en attente et l'exécution peut se poursuivre.",
+          "input": "Saisissez l'adresse HTTP ou HTTPS d'une autorité d'horodatage. Une adresse vide ou un schéma non pris en charge laisse l'horodatage en attente. Le champ est modifiable si l'horodatage est activé.",
+          "required": "no",
+          "default": "http://timestamp.digicert.com",
+          "validation": ""
+        },
+        "sign_cert": {
+          "meaning": "Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés.",
+          "input": "Saisissez le chemin du fichier ou utilisez Parcourir sous Windows. L'application refuse un chemin qui ne mène pas à un fichier.",
+          "required": "no",
+          "default": "Vide (PDF non signés)",
+          "validation": ""
+        },
+        "browse_cert": {
+          "meaning": "Ouvre le sélecteur du fichier de signature PKCS#12.",
+          "input": "Sous Windows, sélectionnez un fichier .p12 ou .pfx.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "sign_pass": {
+          "meaning": "Permet d'ouvrir le fichier PKCS#12. Le mot de passe reste en mémoire et ne figure jamais dans les journaux.",
+          "input": "Saisissez le mot de passe du fichier s'il en a un. L'exécution échoue si le fichier ne peut pas être ouvert.",
+          "required": "no",
+          "default": "Vide",
+          "validation": ""
+        },
+        "dkim_keys": {
+          "meaning": "Fournit les clés publiques pour vérifier DKIM et ARC hors ligne.",
+          "input": "Saisissez le chemin du fichier de clés (selector._domainkey.domain et TXT) ou de zone, puis quittez le champ.",
+          "required": "no",
+          "default": "Vide",
+          "validation": "Le fichier indiqué doit exister et être lisible."
+        },
+        "browse_keys": {
+          "meaning": "Sélectionne le fichier de clés publiques.",
+          "input": "Sous Windows, choisissez un fichier .txt, .zone ou .db.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "online": {
+          "meaning": "Interroge le DNS actuel pour les clés manquantes. Les clés peuvent avoir changé depuis la livraison.",
+          "input": "Cochez pour autoriser les requêtes réseau. Chaque requête est consignée.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "remove_domain": {
+          "meaning": "Retire un domaine de référence.",
+          "input": "Cliquez sur x à côté du domaine.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "own_domains": {
+          "meaning": "Définit les domaines de référence pour vérifier les domaines sosies et les noms affichés.",
+          "input": "Saisissez un domaine comme example.org et appuyez sur Entrée.",
+          "required": "no",
+          "default": "Vide",
+          "validation": "Utilisez au moins deux parties séparées par des points, avec un maximum de 253 octets au total. Chaque partie doit contenir de 1 à 63 octets de lettres, de chiffres ou de traits d'union internes."
+        },
+        "add_domain": {
+          "meaning": "Ajoute le domaine normalisé à la liste.",
+          "input": "Cliquez après avoir saisi un domaine. Les entrées vides ou répétées sont ignorées.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "attachments": {
+          "meaning": "Écrit une copie des pièces jointes dans attachments/ dans le dossier de chaque message.",
+          "input": "Cochez pour enregistrer les copies. Considérez-les comme des fichiers non fiables.",
+          "required": "no",
+          "default": "Décochée",
+          "validation": ""
+        },
+        "clock_skew": {
+          "meaning": "Tolère les écarts entre horloges lors de la comparaison des heures du message.",
+          "input": "Choisissez une valeur dans la liste. 0, 60, 300, 900, 3600, 86400.",
+          "required": "no",
+          "default": "300 s",
+          "validation": ""
+        },
+        "mbox_variant": {
+          "meaning": "Détermine la lecture des lignes From échappées dans les fichiers mbox.",
+          "input": "Choisissez mboxrd ou mboxo selon le format exporté.",
+          "required": "no",
+          "default": "mboxrd",
+          "validation": ""
+        },
+        "reports_all": {
+          "meaning": "Produit des rapports individuels pour tous les éléments.",
+          "input": "Choisissez un mode de production des rapports.",
+          "required": "no",
+          "default": "Tous les éléments",
+          "validation": ""
+        },
+        "reports_flagged": {
+          "meaning": "Omet les rapports individuels des éléments de statut ok. Les statistiques les incluent.",
+          "input": "Choisissez un mode de production des rapports.",
+          "required": "no",
+          "default": "Tous les éléments",
+          "validation": ""
+        },
+        "worker": {
+          "meaning": "Affiche les limites de l'analyse isolée des messages.",
+          "input": "Cliquez pour afficher ou masquer les réglages.",
+          "required": "no",
+          "default": "Replié",
+          "validation": ""
+        },
+        "timeout": {
+          "meaning": "Limite le temps de traitement par message en secondes.",
+          "input": "Choisissez une valeur dans la liste. 30, 60, 120, 300, 600.",
+          "required": "no",
+          "default": "120 s",
+          "validation": ""
+        },
+        "memory": {
+          "meaning": "Fixe la limite de mémoire par processus.",
+          "input": "Choisissez une valeur dans la liste. 512, 1024, 2048, 4096, 8192.",
+          "required": "no",
+          "default": "1024 Mo",
+          "validation": ""
+        },
+        "max_message": {
+          "meaning": "Ignore les messages dépassant cette taille lors de l'analyse.",
+          "input": "Choisissez une valeur dans la liste. 25, 50, 100, 200, 1024.",
+          "required": "no",
+          "default": "200 Mio",
+          "validation": ""
+        },
+        "max_mbox": {
+          "meaning": "Limite le nombre de messages analysés par fichier de boîte aux lettres.",
+          "input": "Choisissez une valeur dans la liste. 1000, 10000, 50000, 100000, 1000000.",
+          "required": "no",
+          "default": "50000",
+          "validation": ""
+        },
+        "start": {
+          "meaning": "Lance l'analyse. La liste des éléments et les paramètres de l'exécution sont verrouillés pendant le traitement.",
+          "input": "Cliquez après avoir renseigné un dossier d'affaire ou ajouté au moins un élément et renseigné un dossier de sortie. D'autres contrôles ont lieu après le clic.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "cancel": {
+          "meaning": "Demande l'arrêt du calcul des empreintes entre deux fichiers ou blocs. Si l'étape d'écriture des résultats aboutit, l'application produit des rapports partiels à partir des résultats disponibles.",
+          "input": "Cliquez pendant l'exécution.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "evidence_ids": {
+          "meaning": "Affiche les identifiants des éléments de l'affaire et le statut enregistré pour les éléments de la liste.",
+          "input": "Cliquez sur le titre pour déplier ou replier la liste lorsque les résultats de l'affaire sont disponibles.",
+          "required": "no",
+          "default": "Dépliée",
+          "validation": ""
+        },
+        "open_report": {
+          "meaning": "Ouvre le rapport statistique HTML dans la première langue de rapport sélectionnée.",
+          "input": "Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "open_logs": {
+          "meaning": "Ouvre le dossier des journaux de l'exécution.",
+          "input": "Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "warnings": {
+          "meaning": "Liste les avertissements de l'exécution, notamment l'échec éventuel de la requête d'horodatage.",
+          "input": "Cliquez sur le titre pour déplier ou replier la liste lorsque des avertissements sont présents.",
+          "required": "no",
+          "default": "Repliée",
+          "validation": ""
+        },
+        "results": {
+          "meaning": "Affiche les fichiers, les messages, leur statut et le nombre de constats par gravité.",
+          "input": "Cliquez pour afficher ou masquer le tableau.",
+          "required": "no",
+          "default": "Déplié",
+          "validation": ""
+        },
+        "open_message": {
+          "meaning": "Compare headers.json et dkim.json aux empreintes consignées avant affichage.",
+          "input": "Cliquez sur une ligne avec les deux sorties. Un fichier absent ou une différence empêche l'affichage.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        }
+      }
+    },
+    "viewer": {
+      "title": "Visionneuse de messages",
+      "purpose": "Examinez l'analyse enregistrée sans rouvrir le courriel original.",
+      "steps": [
+        "Comparez les adresses d'expédition, les sauts Received et les heures UTC.",
+        "Vérifiez les résultats DKIM, les sources des clés, l'alignement et ARC. Lisez chaque constat et ses limites.",
+        "Examinez les en-têtes et les empreintes des pièces jointes, puis cliquez sur Retour aux résultats."
+      ],
+      "outputs": [
+        "Le dossier des journaux de l'exécution consigne les consultations et refus dans review.jsonl. En cas d'échec, l'action est mise en attente pour la prochaine exécution."
+      ],
+      "field": {
+        "ui_lang": {
+          "meaning": "Change la langue de la fenêtre et de l'aide, indépendamment de celle des rapports.",
+          "input": "Choisissez English, Español ou Français.",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "back": {
+          "meaning": "Revient au tableau des résultats.",
+          "input": "Cliquez pour quitter la visionneuse de messages.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        }
+      }
+    }
   }
 }

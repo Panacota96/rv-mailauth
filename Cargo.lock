@@ -3911,6 +3911,7 @@ dependencies = [
  "rfd",
  "rv-mailauth-core",
  "serde_json",
+ "tempfile",
  "winresource",
 ]
 

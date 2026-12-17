@@ -211,6 +211,16 @@ impl Default for GuiState {
 }
 
 impl GuiState {
+    /// Queue help with the other actions until a run has a review log.
+    pub(crate) fn note_help(&mut self, action: &str, mut details: Value) {
+        if self.outcome.is_some() {
+            details["at_utc"] = json!(rv_mailauth_core::time::utc_now());
+            self.record_review(action, details);
+        } else {
+            self.note(action, details);
+        }
+    }
+
     /// Records a user action with the time it happened (written to the audit log when the run starts).
     fn note(&mut self, action: &str, mut details: Value) {
         if let Some(o) = details.as_object_mut() {
@@ -733,6 +743,15 @@ impl GuiState {
         }
         self.message = None;
         self.message_error = None;
+        // The audit preamble was consumed at Start. Preserve the times of help events
+        // during processing and leave unrelated changes queued for the next run.
+        let pending: Vec<_> = self
+            .ui_actions
+            .extract_if(.., |(name, _)| name.starts_with("ui_help_"))
+            .collect();
+        for (action, details) in pending {
+            self.record_review(&action, details);
+        }
     }
 
     /// "Open" on a results row: the message is shown only when headers.json and dkim.json match the digests in

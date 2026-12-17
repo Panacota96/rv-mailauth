@@ -31,4 +31,5 @@ winresource = "0.1"
 
 # The documentation screenshots (examples/gui_screenshot.rs) are written as PNG.
 [dev-dependencies]
+tempfile.workspace = true
 png = "0.18"

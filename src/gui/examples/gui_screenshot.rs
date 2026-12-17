@@ -2,8 +2,12 @@
 //!
 //!     cargo run -p rv-mailauth-gui --example gui_screenshot -- docs/images [en|es|fr]
 //!
-//! It analyses `examples/sample/evidence` from GUI settings (key file `examples/sample/dkim-keys.txt`, own
+//!     cargo run -p rv-mailauth-gui --example gui_screenshot -- target fr --help-panel
+//!
+//! With --help-panel, only the main help panel is rendered, without running a review.
+//! Otherwise it analyses `examples/sample/evidence` from GUI settings (key file `examples/sample/dkim-keys.txt`, own
 //! domain example.org), reads the run back from its audit log and writes:
+//!
 //! - `gui-main.png`: the main window after the finished run (options, results table);
 //! - `gui-message.png`: the message viewer on `03-body-edited.eml` (digest-checked outputs).
 //!
@@ -191,6 +195,18 @@ fn main() {
     let dir = PathBuf::from(args.next().unwrap_or_else(|| ".".into()));
     let ui_lang = args.next().unwrap_or_else(|| "en".into());
     std::fs::create_dir_all(&dir).expect("output folder");
+    if args.next().as_deref() == Some("--help-panel") {
+        let mut app = HashInvApp::new();
+        app.state_mut().set_ui_lang(&ui_lang);
+        app.state_mut().actor = "Examiner".into();
+        app.help_mut().open("main");
+        render(
+            &mut app,
+            (1440, 1080),
+            &dir.join(format!("rv-mailauth-help-{ui_lang}.png")),
+        );
+        return;
+    }
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     // A short fixed name: the paths appear in the window (no user name in the documentation).
     let out = std::env::temp_dir().join("rv-mailauth-shot");
