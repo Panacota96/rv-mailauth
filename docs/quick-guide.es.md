@@ -142,7 +142,7 @@ Revise archivos .eml, .msg y .mbox en busca de indicios sobre firmas, rutas y su
 | **Todos los elementos** | Genera informes individuales para todos los elementos. | Opcional (por defecto: Todos los elementos) | Elija un modo de informe. | - |
 | **Solo elementos señalados** | Omite informes individuales para elementos con estado ok. Las estadísticas los incluyen. | Opcional (por defecto: Todos los elementos) | Elija un modo de informe. | - |
 | **Límites del proceso de análisis (avanzado)** | Muestra límites del análisis aislado de mensajes. | Opcional (por defecto: Contraído) | Pulse para mostrar u ocultar los ajustes. | - |
-| **Tiempo máximo por mensaje (s)** | Limita el tiempo por mensaje en segundos. | Opcional (por defecto: 120 s) | Elija un valor de la lista. 30, 60, 120, 300, 600. | - |
+| **Tiempo máximo por ejecución del proceso (s)** | Fija el límite de tiempo en segundos para cada ejecución del proceso de análisis. Las consultas DNS y la repetición del análisis pueden aumentar el tiempo total por mensaje. | Opcional (por defecto: 120 s) | Elija un valor de la lista. 30, 60, 120, 300, 600. | - |
 | **Memoria por proceso (MB)** | Fija el límite de memoria por proceso. | Opcional (por defecto: 1024 MB) | Elija un valor de la lista. 512, 1024, 2048, 4096, 8192. | - |
 | **Mensaje más grande analizado (MiB)** | Omite el análisis de mensajes que superan este tamaño. | Opcional (por defecto: 200 MiB) | Elija un valor de la lista. 25, 50, 100, 200, 1024. | - |
 | **Mensajes analizados por mbox** | Limita el número de mensajes analizados por archivo de buzón. | Opcional (por defecto: 50000) | Elija un valor de la lista. 1000, 10000, 50000, 100000, 1000000. | - |

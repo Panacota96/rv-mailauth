@@ -394,7 +394,7 @@
     "opt_reports_flagged": "Flagged items only",
     "opt_worker": "Worker limits (advanced)",
     "opt_worker_note": "Each message is analysed in its own worker process (isolation).",
-    "opt_timeout": "Timeout per message (s)",
+    "opt_timeout": "Timeout per worker invocation (s)",
     "opt_memory": "Memory per worker (MB)",
     "opt_max_message": "Largest message parsed (MiB)",
     "opt_max_mbox": "Messages analysed per mbox",
@@ -802,7 +802,7 @@
           "validation": ""
         },
         "timeout": {
-          "meaning": "Limits processing time per message in seconds.",
+          "meaning": "Sets the time limit in seconds for each worker invocation. DNS lookups and repeated analysis can increase the total time for a message.",
           "input": "Select a value from the list. 30, 60, 120, 300, 600.",
           "required": "no",
           "default": "120 s",

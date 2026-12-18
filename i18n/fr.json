@@ -394,7 +394,7 @@
     "opt_reports_flagged": "Éléments signalés seulement",
     "opt_worker": "Limites du processus d'analyse (avancé)",
     "opt_worker_note": "Chaque message est analysé dans son propre processus isolé.",
-    "opt_timeout": "Délai maximal par message (s)",
+    "opt_timeout": "Délai maximal par exécution du processus (s)",
     "opt_memory": "Mémoire par processus (Mo)",
     "opt_max_message": "Plus grand message analysé (Mio)",
     "opt_max_mbox": "Messages analysés par mbox",
@@ -802,7 +802,7 @@
           "validation": ""
         },
         "timeout": {
-          "meaning": "Limite le temps de traitement par message en secondes.",
+          "meaning": "Fixe la durée maximale en secondes pour chaque exécution du processus d'analyse. Les requêtes DNS et la répétition de l'analyse peuvent augmenter la durée totale de traitement d'un message.",
           "input": "Choisissez une valeur dans la liste. 30, 60, 120, 300, 600.",
           "required": "no",
           "default": "120 s",

@@ -138,7 +138,7 @@ Review .eml, .msg and .mbox files for signing, routing and impersonation signals
 | **All items** | Writes individual reports for all items. | Optional (default: All items) | Select one reporting mode. | - |
 | **Flagged items only** | Skips individual reports for items with status ok. Statistics still include them. | Optional (default: All items) | Select one reporting mode. | - |
 | **Worker limits (advanced)** | Shows limits for isolated message analysis. | Optional (default: Collapsed) | Click to show or hide the settings. | - |
-| **Timeout per message (s)** | Limits processing time per message in seconds. | Optional (default: 120 s) | Select a value from the list. 30, 60, 120, 300, 600. | - |
+| **Timeout per worker invocation (s)** | Sets the time limit in seconds for each worker invocation. DNS lookups and repeated analysis can increase the total time for a message. | Optional (default: 120 s) | Select a value from the list. 30, 60, 120, 300, 600. | - |
 | **Memory per worker (MB)** | Sets the memory limit per worker. | Optional (default: 1024 MB) | Select a value from the list. 512, 1024, 2048, 4096, 8192. | - |
 | **Largest message parsed (MiB)** | Skips parsing messages above this size. | Optional (default: 200 MiB) | Select a value from the list. 25, 50, 100, 200, 1024. | - |
 | **Messages analysed per mbox** | Caps the number of messages analysed per mailbox file. | Optional (default: 50000) | Select a value from the list. 1000, 10000, 50000, 100000, 1000000. | - |
