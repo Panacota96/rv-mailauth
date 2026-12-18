@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries are generated from
 [Conventional Commits](https://www.conventionalcommits.org/) by release-please and reviewed by a human.
 
+## [0.4.0](https://github.com/Panacota96/rv-mailauth/compare/v0.3.4...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* **gui:** in-app How to use help (R-045) ([#29](https://github.com/Panacota96/rv-mailauth/issues/29)) ([b21b06c](https://github.com/Panacota96/rv-mailauth/commit/b21b06c149a0031cd98d0f8fa5e8bc40417a1978))
+
 ## [0.3.4](https://github.com/Panacota96/rv-mailauth/compare/v0.3.3...v0.3.4) (2026-12-15)
 
 
