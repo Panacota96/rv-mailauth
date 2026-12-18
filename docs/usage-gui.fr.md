@@ -9,6 +9,24 @@ Français, en haut à droite) change tous les libellés d'un coup et est indépe
 
 ![Fenêtre principale après une exécution sur les éléments d'exemple avec SHA-256 + BLAKE3, le fichier de clés d'exemple et un domaine propre](images/gui-main.png)
 
+## Mode d'emploi
+
+Cliquez sur **Mode d'emploi** dans la barre du haut pour consulter l'aide de l'écran actif. Dans le panneau, passez du formulaire d'examen à la visionneuse de messages ou inversement. **Ouvrir le guide** ouvre le guide local. Revenez avec **Fermer** ou Échap.
+
+Survolez une commande pour connaître sa fonction. Un astérisque indique les champs obligatoires. Une affaire peut fournir la liste des éléments et le dossier de sortie. La création d'une affaire exige aussi son identifiant. Le [guide rapide](quick-guide.fr.md) reprend les mêmes descriptions, valeurs par défaut et règles de validation.
+
+Les actions d'aide effectuées avant l'exécution figurent dans son journal d'audit. Après obtention des résultats, elles figurent dans son journal de consultation. (`ui_help_opened`, `ui_help_screen_selected`, `ui_help_guide_opened`, `ui_help_closed`)
+
+```mermaid
+flowchart LR
+    A["Mode d'emploi"] --> B["À quoi sert cet écran"]
+    B --> C["Étapes"]
+    B --> D["Champs et boutons"]
+    B --> E["Ce qu'il écrit et affiche"]
+    B --> F["Ouvrir le guide"]
+    F --> G["docs/quick-guide.fr.md"]
+```
+
 ## Déroulement
 
 ```mermaid

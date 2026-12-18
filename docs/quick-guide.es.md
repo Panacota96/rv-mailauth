@@ -85,6 +85,103 @@ memoria por proceso, el mensaje más grande analizado y los mensajes analizados 
 interfaz** (arriba a la derecha) se registra como `ui_interface_language_changed`. Cuando RV Hub abre la aplicación
 sobre una carpeta del caso, el log empieza con `ui_case_dir_from_launcher`.
 
+## Ayuda en la aplicación
+
+Pulse **Cómo usar** en la barra superior para consultar la ayuda de la pantalla actual. En el panel puede alternar entre el formulario de revisión y el visor de mensajes. **Abrir la guía** abre la guía local. Vuelva con **Cerrar** o Esc.
+
+<!-- help:begin (generated from i18n help data: do not edit by hand) -->
+
+### Revisión de correo
+
+Revise archivos .eml, .msg y .mbox en busca de indicios sobre firmas, rutas y suplantación. Una firma DKIM válida no identifica al autor.
+
+1. Añada archivos o carpetas, arrástrelos aquí o use un caso con pruebas registradas.
+2. Elija uno o dos algoritmos hash. Revise el idioma, la carpeta de salida y los ajustes de confianza.
+3. Indique las claves archivadas si las tiene. Para trabajar sin conexión, desactive el sello de tiempo y mantenga desactivadas las consultas DNS.
+4. Pulse Iniciar revisión y después Abrir en la fila de un mensaje para examinar los hallazgos.
+
+| Campo (como se ve) | Qué significa | ¿Obligatorio? | Qué escribir | No es válido si |
+| --- | --- | --- | --- | --- |
+| **Idioma de la interfaz** | Cambia el idioma de la ventana y de la ayuda, con independencia del idioma de los informes. | Opcional (por defecto: English) | Elija English, Español o Français. | - |
+| **1. Evidencia** | Archivos y carpetas que se van a revisar. Si usa una carpeta de caso y deja vacía la lista, se toman las rutas del registro. | Obligatorio | Agregue archivos o carpetas a la lista, o indique una carpeta de caso. | Sin una carpeta del caso, una lista vacía desactiva Iniciar revisión. Si el registro del caso está vacío, agregue al menos una entrada. Una ruta inaccesible o no admitida provoca un error al recopilar las entradas. |
+| **Agregar archivos…** | Agrega los archivos elegidos a la lista de evidencias. | Botón | En Windows, elija uno o varios archivos en el selector. | - |
+| **Agregar carpeta…** | Agrega la carpeta elegida a la lista de evidencias. | Botón | En Windows, elija una carpeta en el selector. | - |
+| **…o escriba / pegue una ruta y presione Enter** | Permite escribir o pegar una ruta de archivo o carpeta. | Opcional (por defecto: Vacío) | Introduzca una ruta y pulse Intro o haga clic en Agregar ruta. | - |
+| **Agregar ruta** | Incorpora a la lista de evidencias la ruta escrita. | Botón | Haga clic después de introducir una ruta. Si el campo está vacío, el botón no tiene efecto. | - |
+| **x** | Quita una entrada de la lista sin borrar el archivo ni la carpeta. | Botón | Haga clic en la x junto a la entrada. | - |
+| **Incluir subcarpetas** | Incluye las carpetas internas al recopilar archivos de una carpeta de entrada. | Opcional (por defecto: Marcada) | Marque la casilla para incluir subcarpetas. Desmárquela para incluir solo los archivos del primer nivel. | - |
+| **Carpeta del caso** | Vincula la ejecución a un caso y fija la ubicación de salida. RV Hub puede completar este campo. | Opcional (por defecto: Vacío) | Escriba una ruta y salga del campo para aplicarla, o use Examinar en Windows. Para un caso nuevo indique también el ID del caso. | Un caso nuevo requiere un ID. Se rechaza un caso existente si su registro de auditoría o su registro de evidencias no son válidos, o si el ID indicado no coincide. |
+| **Examinar…** | Abre el selector de carpeta del caso. | Botón | En Windows, seleccione una carpeta. | - |
+| **2. Algoritmos de hash (elija 1 o 2)** | Define las huellas que se calculan para cada archivo. En un caso se puede agregar o sustituir un algoritmo para cotejar las huellas con el registro. | Obligatorio | Seleccione uno o dos. Al inicio está seleccionado sha256. | La última casilla marcada no se puede desmarcar. Si hay dos marcadas, las demás quedan desactivadas. |
+| **md5** | Calcula la huella md5 de cada archivo. | Opcional (por defecto: Desmarcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **sha1** | Calcula la huella sha1 de cada archivo. | Opcional (por defecto: Desmarcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **sha256** | Calcula la huella sha256 de cada archivo. | Opcional (por defecto: Marcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **sha512** | Calcula la huella sha512 de cada archivo. | Opcional (por defecto: Desmarcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **sha3-256** | Calcula la huella sha3-256 de cada archivo. | Opcional (por defecto: Desmarcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **blake3** | Calcula la huella blake3 de cada archivo. | Opcional (por defecto: Desmarcada) | Marque o desmarque la casilla respetando el límite de uno o dos algoritmos. | - |
+| **Idioma de los informes** | Define los idiomas de las estadísticas, los análisis técnicos y los resúmenes. El formulario de cadena de custodia sigue la jurisdicción. | Opcional (por defecto: English) | Elija English, Español, Français o Los tres (EN + ES + FR). | - |
+| **Carpeta de salida** | Determina dónde se guardan los registros y los informes. La aplicación completa y bloquea este campo cuando se indica una carpeta de caso. | Obligatorio | Si trabaja sin un caso, escriba o elija una carpeta en la que pueda escribir. El valor inicial es rakvor-out. | Sin una carpeta del caso, una ruta vacía desactiva Iniciar revisión. La ejecución falla si no se puede escribir en esa carpeta. |
+| **Examinar…** | Abre el selector de carpeta de salida para una ejecución independiente. | Botón | En Windows, elija una carpeta. El botón se oculta cuando se indica una carpeta de caso. | - |
+| **Perito** | Identifica al examinador en el registro de auditoría y en los informes. | Opcional (por defecto: Usuario del sistema operativo) | Escriba un nombre. Si deja el campo vacío, se usa el usuario del sistema operativo. | - |
+| **ID del caso** | Añade la referencia del caso a los informes. En un caso nuevo se guarda en case.json. | Opcional (por defecto: Vacío (solo necesario para crear un caso)) | Introduzca un ID al crear un caso. Un caso existente aporta su ID guardado y rechaza uno distinto. | Se rechaza un caso nuevo sin identificador. Se rechaza un caso existente si el identificador introducido difiere del guardado. |
+| **Formato de custodia** | Selecciona el formulario de cadena de custodia. Colombia lo genera en español e inglés, y Francia en francés e inglés. En un caso existente se usa la jurisdicción guardada. | Opcional (por defecto: Colombia (Fiscalía)) | Elija Colombia (Fiscalía) o Francia (scellé). | - |
+| **Sello de tiempo confiable** | Solicita un sello de tiempo RFC 3161 para la última huella de la cadena de auditoría después de los informes de cada elemento y antes del informe de estadísticas. | Opcional (por defecto: Marcada) | Marque la casilla para solicitar el sello o desmárquela para omitir la solicitud. | - |
+| **Dirección de la TSA** | Indica a qué dirección se envía la solicitud de sellado. Si la solicitud falla, el sello queda pendiente y la ejecución puede continuar. | Opcional (por defecto: http://timestamp.digicert.com) | Introduzca la dirección HTTP o HTTPS de una autoridad de sellado de tiempo. Una dirección vacía o un esquema no admitido deja el sello pendiente. El campo se puede editar cuando el sellado está activado. | - |
+| **Certificado de firma (.p12/.pfx)** | Indica qué archivo PKCS#12 se usa para firmar los PDF generados. | Opcional (por defecto: Vacío (PDF sin firma)) | Escriba la ruta al archivo o use Examinar en Windows. La aplicación rechaza una ruta que no apunta a un archivo. | - |
+| **Examinar…** | Abre el selector del archivo de firma PKCS#12. | Botón | En Windows, seleccione un archivo .p12 o .pfx. | - |
+| **Contraseña del certificado** | Permite abrir el archivo PKCS#12. La contraseña se mantiene en memoria y nunca se registra. | Opcional (por defecto: Vacío) | Introduzca la contraseña del archivo si tiene una. La ejecución falla si el archivo no se puede abrir. | - |
+| **Archivo de claves DKIM** | Proporciona claves públicas para comprobar DKIM y ARC sin conexión. | Opcional (por defecto: Vacío) | Escriba la ruta de un archivo de claves (selector._domainkey.domain y TXT) o de zona y salga del campo. | El archivo indicado debe existir y ser legible. |
+| **Examinar…** | Selecciona el archivo de claves públicas. | Botón | En Windows, elija un archivo .txt, .zone o .db. | - |
+| **Consultar las claves DNS de hoy (evidencia más débil)** | Consulta el DNS actual para buscar claves ausentes. Las claves pueden haber cambiado desde la entrega. | Opcional (por defecto: Desmarcada) | Marque para permitir consultas de red. Se registra cada consulta. | - |
+| **x** | Quita un dominio de referencia. | Botón | Pulse x junto al dominio. | - |
+| **Dominios propios** | Define dominios de referencia para detectar imitaciones y comprobar nombres visibles. | Opcional (por defecto: Vacío) | Escriba un dominio como example.org y pulse Intro. | Use al menos dos partes separadas por puntos, hasta 253 bytes en total. Cada parte debe tener de 1 a 63 bytes de letras, dígitos o guiones interiores. |
+| **Añadir** | Añade el dominio normalizado a la lista. | Botón | Pulse tras escribir un dominio. Se omiten las entradas vacías o repetidas. | - |
+| **Extraer los adjuntos (attachments/ en la carpeta de cada mensaje)** | Guarda copias de los adjuntos en attachments/ dentro de la carpeta de cada mensaje. | Opcional (por defecto: Desmarcada) | Marque para guardar copias. Trátelas como archivos no fiables. | - |
+| **Desfase de reloj tolerado (s)** | Tolera diferencias de reloj al comparar las horas del mensaje. | Opcional (por defecto: 300 s) | Elija un valor de la lista. 0, 60, 300, 900, 3600, 86400. | - |
+| **Variante mbox** | Controla cómo se leen las líneas From escapadas en archivos mbox. | Opcional (por defecto: mboxrd) | Elija mboxrd o mboxo según la exportación. | - |
+| **Todos los elementos** | Genera informes individuales para todos los elementos. | Opcional (por defecto: Todos los elementos) | Elija un modo de informe. | - |
+| **Solo elementos señalados** | Omite informes individuales para elementos con estado ok. Las estadísticas los incluyen. | Opcional (por defecto: Todos los elementos) | Elija un modo de informe. | - |
+| **Límites del proceso de análisis (avanzado)** | Muestra límites del análisis aislado de mensajes. | Opcional (por defecto: Contraído) | Pulse para mostrar u ocultar los ajustes. | - |
+| **Tiempo máximo por ejecución del proceso (s)** | Fija el límite de tiempo en segundos para cada ejecución del proceso de análisis. Las consultas DNS y la repetición del análisis pueden aumentar el tiempo total por mensaje. | Opcional (por defecto: 120 s) | Elija un valor de la lista. 30, 60, 120, 300, 600. | - |
+| **Memoria por proceso (MB)** | Fija el límite de memoria por proceso. | Opcional (por defecto: 1024 MB) | Elija un valor de la lista. 512, 1024, 2048, 4096, 8192. | - |
+| **Mensaje más grande analizado (MiB)** | Omite el análisis de mensajes que superan este tamaño. | Opcional (por defecto: 200 MiB) | Elija un valor de la lista. 25, 50, 100, 200, 1024. | - |
+| **Mensajes analizados por mbox** | Limita el número de mensajes analizados por archivo de buzón. | Opcional (por defecto: 50000) | Elija un valor de la lista. 1000, 10000, 50000, 100000, 1000000. | - |
+| **Iniciar revisión** | Inicia el análisis. Durante la ejecución se bloquean las entradas de evidencia y los ajustes de la ejecución. | Botón | Haga clic cuando haya indicado una carpeta de caso o haya agregado al menos una entrada de evidencia y escrito una carpeta de salida. Al pulsar se hacen otras validaciones. | - |
+| **Cancelar** | Solicita detener el cálculo de huellas entre archivos o bloques. Si finaliza la etapa de escritura de resultados, la aplicación genera informes parciales con los resultados disponibles. | Botón | Haga clic durante la ejecución. | - |
+| **ID de evidencia** | Muestra los ID de evidencia del caso y el estado registrado de los elementos de la lista. | Opcional (por defecto: Desplegada) | Haga clic en el encabezado para desplegar o plegar la lista cuando haya resultados del caso. | - |
+| **Abrir informe** | Abre el informe HTML de estadísticas en el primer idioma de informe seleccionado. | Botón | Haga clic cuando se muestren los resultados de una ejecución finalizada o cancelada. | - |
+| **Abrir carpeta de logs** | Abre la carpeta de registros de la ejecución. | Botón | Haga clic cuando se muestren los resultados de una ejecución finalizada o cancelada. | - |
+| **Advertencias** | Enumera las advertencias de la ejecución, incluida una solicitud de sello de tiempo fallida. | Opcional (por defecto: Plegada) | Haga clic en el encabezado para desplegar o plegar la lista cuando haya advertencias. | - |
+| **Resultados** | Muestra archivos, mensajes, estados y recuentos de hallazgos por gravedad. | Opcional (por defecto: Desplegado) | Pulse para mostrar u ocultar la tabla. | - |
+| **Abrir** | Compara headers.json y dkim.json con los resúmenes registrados antes de mostrarlos. | Botón | Pulse en una fila con ambas salidas. Si falta un archivo o hay discrepancias, se impide la visualización. | - |
+
+Qué escribe y muestra:
+
+- En la carpeta de salida, logs/RUN-ID/ contiene audit.jsonl, hashes.csv y environment.json. Consulte statistics.LANG.html en reports/RUN-ID/ y las salidas individuales en items/.
+- Las carpetas de mensajes de items/ pueden contener headers.json y dkim.json. Las carpetas de buzones incluyen mbox_index.json. Los informes individuales incluyen technical.json y summary.json.
+- En un caso, logs/ y reports/ están en runs/rv-mailauth/RUN-ID/. MailAuth compara las pruebas con el registro sin inscribirlas.
+- Una verificación correcta del registro no encontró entradas editadas, eliminadas ni reordenadas. Detectar un truncamiento o una reescritura total requiere un anclaje externo.
+
+### Visor de mensajes
+
+Examine el análisis guardado sin volver a abrir el correo original.
+
+1. Compare las direcciones del remitente, los saltos Received y las horas UTC.
+2. Revise los resultados DKIM, las fuentes de claves, la alineación y ARC. Lea cada hallazgo y sus límites.
+3. Revise las cabeceras y los hashes de los adjuntos y pulse Volver a los resultados.
+
+| Campo (como se ve) | Qué significa | ¿Obligatorio? | Qué escribir | No es válido si |
+| --- | --- | --- | --- | --- |
+| **Idioma de la interfaz** | Cambia el idioma de la ventana y de la ayuda, con independencia del idioma de los informes. | Opcional (por defecto: English) | Elija English, Español o Français. | - |
+| **Volver a los resultados** | Vuelve a la tabla de resultados. | Botón | Pulse para salir del visor de mensajes. | - |
+
+Qué escribe y muestra:
+
+- La carpeta de registros de la ejecución guarda las vistas y los rechazos en review.jsonl. Si falla la escritura, la acción queda pendiente para la próxima ejecución.
+
+La evidencia nunca se modifica: las herramientas Rakvor solo la leen. Cada resultado es una señal, no un veredicto: dice lo que se observó, no lo que prueba.
+<!-- help:end -->
+
 ## Tarea 1: Analizar un correo o una carpeta
 
 1. Compruebe la compilación una vez en este PC: `rv-mailauth self-test` debe imprimir `PASS` para cada algoritmo

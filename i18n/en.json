@@ -394,7 +394,7 @@
     "opt_reports_flagged": "Flagged items only",
     "opt_worker": "Worker limits (advanced)",
     "opt_worker_note": "Each message is analysed in its own worker process (isolation).",
-    "opt_timeout": "Timeout per message (s)",
+    "opt_timeout": "Timeout per worker invocation (s)",
     "opt_memory": "Memory per worker (MB)",
     "opt_max_message": "Largest message parsed (MiB)",
     "opt_max_mbox": "Messages analysed per mbox",
@@ -467,6 +467,453 @@
     "item_findings": "Findings",
     "shows": "Shows",
     "not_proves": "Does not prove",
-    "no_findings": "No findings."
+    "no_findings": "No findings.",
+    "remove_mark": "x",
+    "md5": "md5",
+    "sha1": "sha1",
+    "sha256": "sha256",
+    "sha512": "sha512",
+    "sha3-256": "sha3-256",
+    "blake3": "blake3",
+    "tsa_url": "TSA address"
+  },
+  "help": {
+    "panel": {
+      "open": "How to use",
+      "open_tip": "Help for this screen: what it is for, the steps, every field (required or optional) and what it writes.",
+      "title": "How to use",
+      "close": "Close",
+      "screens": "Screen:",
+      "purpose": "What this screen is for",
+      "steps": "Steps",
+      "fields": "Fields and buttons",
+      "required_note": "Fields marked * are required. Hover over a field in the window to see what it means.",
+      "col_field": "Field (as shown)",
+      "col_meaning": "What it means",
+      "col_required": "Required?",
+      "col_input": "What to enter",
+      "col_validation": "Invalid when",
+      "yes": "Required",
+      "no": "Optional",
+      "button": "Button",
+      "default": "default: %{value}",
+      "outputs": "What it writes and shows",
+      "read_only": "The evidence is never modified: Rakvor tools only read it. Every result is a signal, not a verdict: it says what was observed, not what it proves.",
+      "guide": "Full guide (English)",
+      "guide_file": "quick-guide.md",
+      "guide_open": "Open the guide",
+      "guide_missing": "Not found next to this program (portable copy or developer build): see docs/quick-guide.md in the release zip or the repository.",
+      "escape": "Escape also closes this panel."
+    },
+    "main": {
+      "title": "Mail review",
+      "purpose": "Review .eml, .msg and .mbox files for signing, routing and impersonation signals. A valid DKIM signature does not identify the author.",
+      "steps": [
+        "Add files or folders, drop them here or use a case with registered evidence.",
+        "Select one or two hashes. Check the report language, output folder and trust settings.",
+        "Supply archived keys if available. For offline work, disable timestamping and leave DNS queries off.",
+        "Click Start review, then use Open on a message row to examine the findings."
+      ],
+      "outputs": [
+        "Under the output folder, logs/RUN-ID/ contains audit.jsonl, hashes.csv and environment.json. See reports/RUN-ID/ for statistics.LANG.html and items/ for individual outputs.",
+        "Message folders under items/ can contain headers.json and dkim.json. Mailbox folders include mbox_index.json. Individual reports include technical.json and summary.json.",
+        "In a case, logs/ and reports/ are under runs/rv-mailauth/RUN-ID/. MailAuth compares evidence with the registry without registering it.",
+        "Successful log verification found no edited, deleted or reordered entry. Detecting truncation or a full rewrite needs an outside anchor."
+      ],
+      "field": {
+        "ui_lang": {
+          "meaning": "Changes window labels and help independently of the report language.",
+          "input": "Choose English, Español or Français.",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "evidence": {
+          "meaning": "Files and folders to review. A case run with an empty list uses the paths already in the registry.",
+          "input": "Add files or folders to the list, or supply a case folder.",
+          "required": "yes",
+          "validation": "Without a case folder, an empty list disables Start review. An empty case registry still needs at least one input. An inaccessible or unsupported path fails when the app collects the inputs.",
+          "default": ""
+        },
+        "add_files": {
+          "meaning": "Adds selected files to the evidence list.",
+          "input": "On Windows, choose one or more files in the picker.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "add_folder": {
+          "meaning": "Adds a selected folder to the evidence list.",
+          "input": "On Windows, choose a folder in the picker.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "evidence_path": {
+          "meaning": "Takes a typed or pasted file or folder path.",
+          "input": "Enter one path, then press Enter or click Add path.",
+          "required": "no",
+          "default": "Empty",
+          "validation": ""
+        },
+        "add_path": {
+          "meaning": "Adds the path in the text box to the evidence list.",
+          "input": "Click after entering a path. Blank input has no effect.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "remove_input": {
+          "meaning": "Removes one entry from the list without deleting the file or folder.",
+          "input": "Click x next to the entry.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "subfolders": {
+          "meaning": "Includes nested folders when collecting files from an input folder.",
+          "input": "Tick to include subfolders. Clear to collect only files directly in the folder.",
+          "required": "no",
+          "default": "Ticked",
+          "validation": ""
+        },
+        "case_dir": {
+          "meaning": "Uses a case folder for the run and locks the output location. RV Hub can prefill it.",
+          "input": "Type a folder path and leave the field to apply it, or use Browse on Windows. A new case also needs a Case ID.",
+          "required": "no",
+          "default": "Empty",
+          "validation": "A new case needs a Case ID. An existing case with an invalid log, registry, or conflicting Case ID is rejected."
+        },
+        "browse_case": {
+          "meaning": "Opens the picker for the case folder.",
+          "input": "On Windows, select a folder.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "hashes": {
+          "meaning": "Sets the hashes to compute per file. A case run may add or substitute an algorithm to compare with registered hashes.",
+          "input": "Select one or two. sha256 is selected initially.",
+          "required": "yes",
+          "validation": "The last selected box cannot be cleared. With two selected, the other boxes are disabled.",
+          "default": ""
+        },
+        "md5": {
+          "meaning": "Computes the md5 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "sha1": {
+          "meaning": "Computes the sha1 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "sha256": {
+          "meaning": "Computes the sha256 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Ticked",
+          "validation": ""
+        },
+        "sha512": {
+          "meaning": "Computes the sha512 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "sha3_256": {
+          "meaning": "Computes the sha3-256 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "blake3": {
+          "meaning": "Computes the blake3 hash for each file.",
+          "input": "Tick or clear within the one- or two-algorithm limit.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "report_lang": {
+          "meaning": "Selects the languages of the statistics, technical reviews and summaries. The custody form follows the jurisdiction.",
+          "input": "Choose English, Español, Français or All three (EN + ES + FR).",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "out_dir": {
+          "meaning": "Sets where the run writes its logs and reports. With a case folder, the app fills and locks this field.",
+          "input": "Without a case, enter or browse to a writable folder. The initial value is rakvor-out.",
+          "required": "yes",
+          "validation": "Without a case, an empty path disables Start review. An unwritable path fails during the run.",
+          "default": ""
+        },
+        "browse_out": {
+          "meaning": "Opens the picker for the output folder of a standalone run.",
+          "input": "On Windows, select a folder. The button is hidden when a case folder is set.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "examiner": {
+          "meaning": "Names the examiner in the audit log and reports.",
+          "input": "Enter a name. Clearing it restores the operating-system user for the run.",
+          "required": "no",
+          "default": "Operating-system user",
+          "validation": ""
+        },
+        "case_id": {
+          "meaning": "Adds the case reference to the reports. For a new case it is saved in case.json.",
+          "input": "Enter an ID when creating a case. An existing case supplies its stored ID and rejects a different one.",
+          "required": "no",
+          "default": "Empty (needed only to create a case)",
+          "validation": "A new case is refused without an ID. An existing case is refused if the supplied ID differs from the saved one."
+        },
+        "jurisdiction": {
+          "meaning": "Selects the custody form. Colombia produces Spanish and English. France produces French and English. An existing case uses its saved jurisdiction.",
+          "input": "Choose Colombia (Fiscalía) or France (scellé).",
+          "required": "no",
+          "default": "Colombia (Fiscalía)",
+          "validation": ""
+        },
+        "tsa": {
+          "meaning": "Requests an RFC 3161 timestamp for the audit chain head after the per-item reports, before the statistics report.",
+          "input": "Tick to request a timestamp. Clear to skip the request.",
+          "required": "no",
+          "default": "Ticked",
+          "validation": ""
+        },
+        "tsa_url": {
+          "meaning": "Sets the address for the timestamp request. A failed request leaves the timestamp pending and the run can continue.",
+          "input": "Enter the HTTP or HTTPS address of a timestamping authority. An empty address or an unsupported scheme leaves the timestamp pending. The field is editable when timestamping is enabled.",
+          "required": "no",
+          "default": "http://timestamp.digicert.com",
+          "validation": ""
+        },
+        "sign_cert": {
+          "meaning": "Supplies a PKCS#12 file for signing the generated PDFs.",
+          "input": "Enter the file path or use Browse on Windows. The app rejects a path that does not point to a file.",
+          "required": "no",
+          "default": "Empty (unsigned PDFs)",
+          "validation": ""
+        },
+        "browse_cert": {
+          "meaning": "Opens the picker for a PKCS#12 signing file.",
+          "input": "On Windows, select a .p12 or .pfx file.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "sign_pass": {
+          "meaning": "Unlocks the PKCS#12 file. The password stays in memory and is never logged.",
+          "input": "Enter the file's password if it has one. The run fails if the file cannot be opened.",
+          "required": "no",
+          "default": "Empty",
+          "validation": ""
+        },
+        "dkim_keys": {
+          "meaning": "Supplies public keys for offline DKIM and ARC checks.",
+          "input": "Enter a path to a key file (selector._domainkey.domain and TXT) or zone file, then leave the field.",
+          "required": "no",
+          "default": "Empty",
+          "validation": "A supplied file must exist and be readable."
+        },
+        "browse_keys": {
+          "meaning": "Selects the public key file.",
+          "input": "On Windows, pick a .txt, .zone or .db file.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "online": {
+          "meaning": "Queries current DNS for missing keys. Keys may have changed since delivery.",
+          "input": "Tick to allow network queries. Each lookup is logged.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "remove_domain": {
+          "meaning": "Removes one reference domain.",
+          "input": "Click x beside the domain.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "own_domains": {
+          "meaning": "Sets reference domains for lookalike and display name checks.",
+          "input": "Enter one domain such as example.org, then press Enter.",
+          "required": "no",
+          "default": "Empty",
+          "validation": "Use at least two parts separated by dots, up to 253 bytes total. Each part needs 1 to 63 bytes of letters, digits or internal hyphens."
+        },
+        "add_domain": {
+          "meaning": "Adds the normalized domain to the list.",
+          "input": "Click after typing a domain. Blank or duplicate entries add nothing.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "attachments": {
+          "meaning": "Writes attachment copies under attachments/ in each message folder.",
+          "input": "Tick to save copies. Treat them as untrusted.",
+          "required": "no",
+          "default": "Unticked",
+          "validation": ""
+        },
+        "clock_skew": {
+          "meaning": "Allows for clock differences when comparing message times.",
+          "input": "Select a value from the list. 0, 60, 300, 900, 3600, 86400.",
+          "required": "no",
+          "default": "300 s",
+          "validation": ""
+        },
+        "mbox_variant": {
+          "meaning": "Controls how escaped From lines are read in mbox files.",
+          "input": "Choose mboxrd or mboxo to match the export.",
+          "required": "no",
+          "default": "mboxrd",
+          "validation": ""
+        },
+        "reports_all": {
+          "meaning": "Writes individual reports for all items.",
+          "input": "Select one reporting mode.",
+          "required": "no",
+          "default": "All items",
+          "validation": ""
+        },
+        "reports_flagged": {
+          "meaning": "Skips individual reports for items with status ok. Statistics still include them.",
+          "input": "Select one reporting mode.",
+          "required": "no",
+          "default": "All items",
+          "validation": ""
+        },
+        "worker": {
+          "meaning": "Shows limits for isolated message analysis.",
+          "input": "Click to show or hide the settings.",
+          "required": "no",
+          "default": "Collapsed",
+          "validation": ""
+        },
+        "timeout": {
+          "meaning": "Sets the time limit in seconds for each worker invocation. DNS lookups and repeated analysis can increase the total time for a message.",
+          "input": "Select a value from the list. 30, 60, 120, 300, 600.",
+          "required": "no",
+          "default": "120 s",
+          "validation": ""
+        },
+        "memory": {
+          "meaning": "Sets the memory limit per worker.",
+          "input": "Select a value from the list. 512, 1024, 2048, 4096, 8192.",
+          "required": "no",
+          "default": "1024 MB",
+          "validation": ""
+        },
+        "max_message": {
+          "meaning": "Skips parsing messages above this size.",
+          "input": "Select a value from the list. 25, 50, 100, 200, 1024.",
+          "required": "no",
+          "default": "200 MiB",
+          "validation": ""
+        },
+        "max_mbox": {
+          "meaning": "Caps the number of messages analysed per mailbox file.",
+          "input": "Select a value from the list. 1000, 10000, 50000, 100000, 1000000.",
+          "required": "no",
+          "default": "50000",
+          "validation": ""
+        },
+        "start": {
+          "meaning": "Starts the review. The evidence and run settings are locked while it runs.",
+          "input": "Click once there is a case folder or both an evidence entry and a nonblank output folder. Further validation takes place after clicking.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "cancel": {
+          "meaning": "Requests a stop between files or chunks during hashing. If the output stage succeeds, the app writes partial reports from the available results.",
+          "input": "Click while the run is in progress.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "evidence_ids": {
+          "meaning": "Shows the case evidence IDs and the recorded status for the listed items.",
+          "input": "Click the heading to expand or collapse it when case results are available.",
+          "required": "no",
+          "default": "Expanded",
+          "validation": ""
+        },
+        "open_report": {
+          "meaning": "Opens the HTML statistics report for the first selected report language.",
+          "input": "Click when a completed or cancelled run shows its results.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "open_logs": {
+          "meaning": "Opens the run's log folder.",
+          "input": "Click when a completed or cancelled run shows its results.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        },
+        "warnings": {
+          "meaning": "Lists warnings from the run, including a failed timestamp request.",
+          "input": "Click the heading to expand or collapse it when warnings are present.",
+          "required": "no",
+          "default": "Collapsed",
+          "validation": ""
+        },
+        "results": {
+          "meaning": "Lists files, messages, status and finding counts by severity.",
+          "input": "Click to show or hide the table.",
+          "required": "no",
+          "default": "Expanded",
+          "validation": ""
+        },
+        "open_message": {
+          "meaning": "Compares headers.json and dkim.json with the logged digests before display.",
+          "input": "Click on a row with both outputs. A missing file or mismatch prevents display.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        }
+      }
+    },
+    "viewer": {
+      "title": "Message viewer",
+      "purpose": "Inspect the saved message analysis without reopening the original email.",
+      "steps": [
+        "Compare sender addresses, Received hops and UTC times.",
+        "Check DKIM results, key sources, alignment and ARC. Read each finding and its limitations.",
+        "Review headers and attachment hashes, then click Back to results."
+      ],
+      "outputs": [
+        "The run's log folder records message views and refusals in review.jsonl. If writing fails, the action is queued for the next run."
+      ],
+      "field": {
+        "ui_lang": {
+          "meaning": "Changes window labels and help independently of the report language.",
+          "input": "Choose English, Español or Français.",
+          "required": "no",
+          "default": "English",
+          "validation": ""
+        },
+        "back": {
+          "meaning": "Returns to the results table.",
+          "input": "Click to leave the message viewer.",
+          "required": "button",
+          "default": "",
+          "validation": ""
+        }
+      }
+    }
   }
 }

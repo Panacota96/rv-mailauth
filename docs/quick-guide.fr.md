@@ -86,6 +86,103 @@ mémoire par processus, le plus grand message analysé et les messages analysés
 l'interface** (en haut à droite) est journalisé comme `ui_interface_language_changed`. Quand RV Hub ouvre
 l'application sur un dossier de l'affaire, le journal commence par `ui_case_dir_from_launcher`.
 
+## Aide intégrée
+
+Cliquez sur **Mode d'emploi** dans la barre du haut pour consulter l'aide de l'écran actif. Dans le panneau, passez du formulaire d'examen à la visionneuse de messages ou inversement. **Ouvrir le guide** ouvre le guide local. Revenez avec **Fermer** ou Échap.
+
+<!-- help:begin (generated from i18n help data: do not edit by hand) -->
+
+### Examen du courrier
+
+Examinez les fichiers .eml, .msg et .mbox pour relever des indices sur les signatures, le routage et les usurpations. Une signature DKIM valide ne permet pas d'identifier l'auteur.
+
+1. Ajoutez des fichiers ou des dossiers, déposez-les ici ou utilisez une affaire avec des éléments enregistrés.
+2. Sélectionnez un ou deux algorithmes de hachage. Vérifiez la langue des rapports, le dossier de sortie et les paramètres de confiance.
+3. Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées.
+4. Cliquez sur Lancer l'analyse, puis sur Ouvrir dans la ligne d'un message pour examiner les constats.
+
+| Champ (tel qu'affiché) | Ce qu'il signifie | Obligatoire ? | Quoi saisir | Invalide si |
+| --- | --- | --- | --- | --- |
+| **Langue de l'interface** | Change la langue de la fenêtre et de l'aide, indépendamment de celle des rapports. | Facultatif (par défaut : English) | Choisissez English, Español ou Français. | - |
+| **1. Éléments de preuve** | Fichiers et dossiers à examiner. Si un dossier d'affaire est renseigné et que la liste est vide, l'application utilise les chemins du registre. | Obligatoire | Ajoutez des fichiers ou des dossiers à la liste, ou renseignez un dossier d'affaire. | Sans dossier d'affaire, une liste vide désactive Lancer l'analyse. Si le registre de l'affaire est vide, ajoutez au moins un élément. Un chemin inaccessible ou non pris en charge provoque une erreur à la collecte des entrées. |
+| **Ajouter des fichiers…** | Ajoute les fichiers sélectionnés à la liste des éléments. | Bouton | Sous Windows, choisissez un ou plusieurs fichiers dans le sélecteur. | - |
+| **Ajouter un dossier…** | Ajoute le dossier sélectionné à la liste des éléments. | Bouton | Sous Windows, choisissez un dossier dans le sélecteur. | - |
+| **…ou saisissez / collez un chemin puis Entrée** | Permet de saisir ou de coller le chemin d'un fichier ou d'un dossier. | Facultatif (par défaut : Vide) | Saisissez un chemin, puis appuyez sur Entrée ou cliquez sur Ajouter le chemin. | - |
+| **Ajouter le chemin** | Ajoute le chemin saisi à la liste des éléments. | Bouton | Cliquez après avoir saisi un chemin. Si le champ est vide, le bouton est sans effet. | - |
+| **x** | Retire une entrée de la liste sans supprimer le fichier ni le dossier. | Bouton | Cliquez sur le x à côté de l'entrée. | - |
+| **Inclure les sous-dossiers** | Inclut les sous-dossiers lors de la collecte des fichiers dans un dossier d'entrée. | Facultatif (par défaut : Cochée) | Cochez la case pour inclure les sous-dossiers. Décochez-la pour vous limiter aux fichiers du premier niveau. | - |
+| **Dossier de l'affaire** | Rattache l'exécution à une affaire et fixe l'emplacement de sortie. RV Hub peut renseigner ce champ. | Facultatif (par défaut : Vide) | Saisissez un chemin et quittez le champ pour l'appliquer, ou utilisez Parcourir sous Windows. Pour une nouvelle affaire, renseignez aussi Référence du dossier. | Une nouvelle affaire exige un identifiant. Une affaire existante est refusée si son journal ou son registre est invalide, ou si l'identifiant saisi diffère de celui enregistré. |
+| **Parcourir…** | Ouvre le sélecteur du dossier d'affaire. | Bouton | Sous Windows, sélectionnez un dossier. | - |
+| **2. Algorithmes d'empreinte (1 ou 2)** | Définit les empreintes à calculer pour chaque fichier. Dans une affaire, l'application peut ajouter ou remplacer un algorithme pour comparer les empreintes avec celles du registre. | Obligatoire | Sélectionnez un ou deux algorithmes. La case sha256 est cochée au démarrage. | La dernière case cochée ne peut pas être décochée. Lorsque deux cases sont cochées, les autres sont désactivées. |
+| **md5** | Calcule l'empreinte md5 de chaque fichier. | Facultatif (par défaut : Décochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **sha1** | Calcule l'empreinte sha1 de chaque fichier. | Facultatif (par défaut : Décochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **sha256** | Calcule l'empreinte sha256 de chaque fichier. | Facultatif (par défaut : Cochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **sha512** | Calcule l'empreinte sha512 de chaque fichier. | Facultatif (par défaut : Décochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **sha3-256** | Calcule l'empreinte sha3-256 de chaque fichier. | Facultatif (par défaut : Décochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **blake3** | Calcule l'empreinte blake3 de chaque fichier. | Facultatif (par défaut : Décochée) | Cochez ou décochez la case dans la limite d'un ou deux algorithmes. | - |
+| **Langue des rapports** | Détermine les langues des statistiques, des analyses techniques et des synthèses. La fiche de chaîne de conservation suit la juridiction. | Facultatif (par défaut : English) | Choisissez English, Español, Français ou Les trois (EN + ES + FR). | - |
+| **Dossier de sortie** | Indique où écrire les journaux et les rapports. Si un dossier d'affaire est renseigné, l'application remplit et verrouille ce champ. | Obligatoire | Sans affaire, saisissez ou sélectionnez un dossier accessible en écriture. La valeur initiale est rakvor-out. | Sans dossier d'affaire, un chemin vide désactive Lancer l'analyse. L'exécution échoue si le dossier n'est pas accessible en écriture. |
+| **Parcourir…** | Ouvre le sélecteur du dossier de sortie pour une exécution hors affaire. | Bouton | Sous Windows, sélectionnez un dossier. Le bouton est masqué lorsqu'un dossier d'affaire est renseigné. | - |
+| **Expert** | Identifie l'examinateur dans le journal d'audit et les rapports. | Facultatif (par défaut : Nom d'utilisateur du système) | Saisissez un nom. Si le champ est vide, l'application reprend le nom d'utilisateur du système. | - |
+| **Référence du dossier** | Ajoute la référence de l'affaire aux rapports. Pour une nouvelle affaire, elle est enregistrée dans case.json. | Facultatif (par défaut : Vide (nécessaire uniquement pour créer une affaire)) | Saisissez un identifiant pour créer une affaire. Une affaire existante fournit son identifiant enregistré et refuse un identifiant différent. | Une nouvelle affaire est refusée sans identifiant. Une affaire existante est refusée si l'identifiant saisi diffère de celui enregistré. |
+| **Fiche de possession** | Sélectionne la fiche de chaîne de conservation. Pour la Colombie, elle est produite en espagnol et en anglais. Pour la France, elle est produite en français et en anglais. Une affaire existante utilise sa juridiction enregistrée. | Facultatif (par défaut : Colombie (Fiscalía)) | Choisissez Colombie (Fiscalía) ou France (scellé). | - |
+| **Horodatage de confiance** | Demande un horodatage RFC 3161 de la dernière empreinte de la chaîne d'audit après les rapports par élément et avant le rapport statistique. | Facultatif (par défaut : Cochée) | Cochez la case pour demander l'horodatage. Décochez-la pour omettre la requête. | - |
+| **Adresse de la TSA** | Indique l'adresse à laquelle envoyer la requête d'horodatage. En cas d'échec de la requête, l'horodatage reste en attente et l'exécution peut se poursuivre. | Facultatif (par défaut : http://timestamp.digicert.com) | Saisissez l'adresse HTTP ou HTTPS d'une autorité d'horodatage. Une adresse vide ou un schéma non pris en charge laisse l'horodatage en attente. Le champ est modifiable si l'horodatage est activé. | - |
+| **Certificat de signature (.p12/.pfx)** | Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés. | Facultatif (par défaut : Vide (PDF non signés)) | Saisissez le chemin du fichier ou utilisez Parcourir sous Windows. L'application refuse un chemin qui ne mène pas à un fichier. | - |
+| **Parcourir…** | Ouvre le sélecteur du fichier de signature PKCS#12. | Bouton | Sous Windows, sélectionnez un fichier .p12 ou .pfx. | - |
+| **Mot de passe du certificat** | Permet d'ouvrir le fichier PKCS#12. Le mot de passe reste en mémoire et ne figure jamais dans les journaux. | Facultatif (par défaut : Vide) | Saisissez le mot de passe du fichier s'il en a un. L'exécution échoue si le fichier ne peut pas être ouvert. | - |
+| **Fichier de clés DKIM** | Fournit les clés publiques pour vérifier DKIM et ARC hors ligne. | Facultatif (par défaut : Vide) | Saisissez le chemin du fichier de clés (selector._domainkey.domain et TXT) ou de zone, puis quittez le champ. | Le fichier indiqué doit exister et être lisible. |
+| **Parcourir…** | Sélectionne le fichier de clés publiques. | Bouton | Sous Windows, choisissez un fichier .txt, .zone ou .db. | - |
+| **Interroger les clés DNS d'aujourd'hui (preuve plus faible)** | Interroge le DNS actuel pour les clés manquantes. Les clés peuvent avoir changé depuis la livraison. | Facultatif (par défaut : Décochée) | Cochez pour autoriser les requêtes réseau. Chaque requête est consignée. | - |
+| **x** | Retire un domaine de référence. | Bouton | Cliquez sur x à côté du domaine. | - |
+| **Domaines propres** | Définit les domaines de référence pour vérifier les domaines sosies et les noms affichés. | Facultatif (par défaut : Vide) | Saisissez un domaine comme example.org et appuyez sur Entrée. | Utilisez au moins deux parties séparées par des points, avec un maximum de 253 octets au total. Chaque partie doit contenir de 1 à 63 octets de lettres, de chiffres ou de traits d'union internes. |
+| **Ajouter** | Ajoute le domaine normalisé à la liste. | Bouton | Cliquez après avoir saisi un domaine. Les entrées vides ou répétées sont ignorées. | - |
+| **Extraire les pièces jointes (attachments/ dans le dossier de chaque message)** | Écrit une copie des pièces jointes dans attachments/ dans le dossier de chaque message. | Facultatif (par défaut : Décochée) | Cochez pour enregistrer les copies. Considérez-les comme des fichiers non fiables. | - |
+| **Décalage d'horloge toléré (s)** | Tolère les écarts entre horloges lors de la comparaison des heures du message. | Facultatif (par défaut : 300 s) | Choisissez une valeur dans la liste. 0, 60, 300, 900, 3600, 86400. | - |
+| **Variante mbox** | Détermine la lecture des lignes From échappées dans les fichiers mbox. | Facultatif (par défaut : mboxrd) | Choisissez mboxrd ou mboxo selon le format exporté. | - |
+| **Tous les éléments** | Produit des rapports individuels pour tous les éléments. | Facultatif (par défaut : Tous les éléments) | Choisissez un mode de production des rapports. | - |
+| **Éléments signalés seulement** | Omet les rapports individuels des éléments de statut ok. Les statistiques les incluent. | Facultatif (par défaut : Tous les éléments) | Choisissez un mode de production des rapports. | - |
+| **Limites du processus d'analyse (avancé)** | Affiche les limites de l'analyse isolée des messages. | Facultatif (par défaut : Replié) | Cliquez pour afficher ou masquer les réglages. | - |
+| **Délai maximal par exécution du processus (s)** | Fixe la durée maximale en secondes pour chaque exécution du processus d'analyse. Les requêtes DNS et la répétition de l'analyse peuvent augmenter la durée totale de traitement d'un message. | Facultatif (par défaut : 120 s) | Choisissez une valeur dans la liste. 30, 60, 120, 300, 600. | - |
+| **Mémoire par processus (Mo)** | Fixe la limite de mémoire par processus. | Facultatif (par défaut : 1024 Mo) | Choisissez une valeur dans la liste. 512, 1024, 2048, 4096, 8192. | - |
+| **Plus grand message analysé (Mio)** | Ignore les messages dépassant cette taille lors de l'analyse. | Facultatif (par défaut : 200 Mio) | Choisissez une valeur dans la liste. 25, 50, 100, 200, 1024. | - |
+| **Messages analysés par mbox** | Limite le nombre de messages analysés par fichier de boîte aux lettres. | Facultatif (par défaut : 50000) | Choisissez une valeur dans la liste. 1000, 10000, 50000, 100000, 1000000. | - |
+| **Lancer l'analyse** | Lance l'analyse. La liste des éléments et les paramètres de l'exécution sont verrouillés pendant le traitement. | Bouton | Cliquez après avoir renseigné un dossier d'affaire ou ajouté au moins un élément et renseigné un dossier de sortie. D'autres contrôles ont lieu après le clic. | - |
+| **Annuler** | Demande l'arrêt du calcul des empreintes entre deux fichiers ou blocs. Si l'étape d'écriture des résultats aboutit, l'application produit des rapports partiels à partir des résultats disponibles. | Bouton | Cliquez pendant l'exécution. | - |
+| **ID des éléments** | Affiche les identifiants des éléments de l'affaire et le statut enregistré pour les éléments de la liste. | Facultatif (par défaut : Dépliée) | Cliquez sur le titre pour déplier ou replier la liste lorsque les résultats de l'affaire sont disponibles. | - |
+| **Ouvrir le rapport** | Ouvre le rapport statistique HTML dans la première langue de rapport sélectionnée. | Bouton | Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés. | - |
+| **Ouvrir le dossier des journaux** | Ouvre le dossier des journaux de l'exécution. | Bouton | Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés. | - |
+| **Avertissements** | Liste les avertissements de l'exécution, notamment l'échec éventuel de la requête d'horodatage. | Facultatif (par défaut : Repliée) | Cliquez sur le titre pour déplier ou replier la liste lorsque des avertissements sont présents. | - |
+| **Résultats** | Affiche les fichiers, les messages, leur statut et le nombre de constats par gravité. | Facultatif (par défaut : Déplié) | Cliquez pour afficher ou masquer le tableau. | - |
+| **Ouvrir** | Compare headers.json et dkim.json aux empreintes consignées avant affichage. | Bouton | Cliquez sur une ligne avec les deux sorties. Un fichier absent ou une différence empêche l'affichage. | - |
+
+Ce qu'il écrit et affiche:
+
+- Dans le dossier de sortie, logs/RUN-ID/ contient audit.jsonl, hashes.csv et environment.json. Consultez statistics.LANG.html dans reports/RUN-ID/ et les sorties individuelles dans items/.
+- Les dossiers de messages sous items/ peuvent contenir headers.json et dkim.json. Les dossiers de boîtes aux lettres incluent mbox_index.json. Les rapports individuels incluent technical.json et summary.json.
+- Dans une affaire, logs/ et reports/ se trouvent dans runs/rv-mailauth/RUN-ID/. MailAuth compare les éléments au registre sans les y inscrire.
+- Une vérification réussie du journal n'a trouvé aucune entrée modifiée, supprimée ou réordonnée. La détection d'une troncature ou d'une réécriture complète exige un ancrage externe.
+
+### Visionneuse de messages
+
+Examinez l'analyse enregistrée sans rouvrir le courriel original.
+
+1. Comparez les adresses d'expédition, les sauts Received et les heures UTC.
+2. Vérifiez les résultats DKIM, les sources des clés, l'alignement et ARC. Lisez chaque constat et ses limites.
+3. Examinez les en-têtes et les empreintes des pièces jointes, puis cliquez sur Retour aux résultats.
+
+| Champ (tel qu'affiché) | Ce qu'il signifie | Obligatoire ? | Quoi saisir | Invalide si |
+| --- | --- | --- | --- | --- |
+| **Langue de l'interface** | Change la langue de la fenêtre et de l'aide, indépendamment de celle des rapports. | Facultatif (par défaut : English) | Choisissez English, Español ou Français. | - |
+| **Retour aux résultats** | Revient au tableau des résultats. | Bouton | Cliquez pour quitter la visionneuse de messages. | - |
+
+Ce qu'il écrit et affiche:
+
+- Le dossier des journaux de l'exécution consigne les consultations et refus dans review.jsonl. En cas d'échec, l'action est mise en attente pour la prochaine exécution.
+
+Les éléments de preuve ne sont jamais modifiés : les outils Rakvor les lisent seulement. Chaque résultat est un signal, pas un verdict : il dit ce qui a été observé, pas ce que cela prouve.
+<!-- help:end -->
+
 ## Tâche 1 : Analyser un courriel ou un dossier
 
 1. Vérifiez la version une fois sur ce PC : `rv-mailauth self-test` doit afficher `PASS` pour chaque algorithme (code

@@ -211,6 +211,16 @@ impl Default for GuiState {
 }
 
 impl GuiState {
+    /// Queue help with the other actions until a run has a review log.
+    pub(crate) fn note_help(&mut self, action: &str, mut details: Value) {
+        if self.outcome.is_some() {
+            details["at_utc"] = json!(rv_mailauth_core::time::utc_now());
+            self.record_review(action, details);
+        } else {
+            self.note(action, details);
+        }
+    }
+
     /// Records a user action with the time it happened (written to the audit log when the run starts).
     fn note(&mut self, action: &str, mut details: Value) {
         if let Some(o) = details.as_object_mut() {
@@ -733,6 +743,15 @@ impl GuiState {
         }
         self.message = None;
         self.message_error = None;
+        // The audit preamble was consumed at Start. Preserve the times of help events
+        // during processing and leave unrelated changes queued for the next run.
+        let pending: Vec<_> = self
+            .ui_actions
+            .extract_if(.., |(name, _)| name.starts_with("ui_help_"))
+            .collect();
+        for (action, details) in pending {
+            self.record_review(&action, details);
+        }
     }
 
     /// "Open" on a results row: the message is shown only when headers.json and dkim.json match the digests in
@@ -793,12 +812,10 @@ impl GuiState {
                 .map_err(|e| format!("{}: {}", dir.display(), e)),
             None => Err("no finished run in this window".to_string()),
         };
-        match written {
-            Ok(()) => self.review_error = None,
-            Err(e) => {
-                self.review_error = Some(e);
-                self.note(action, details);
-            }
+        // A later success does not resolve an earlier entry queued for the next run.
+        if let Err(e) = written {
+            self.review_error = Some(e);
+            self.note(action, details);
         }
     }
 
@@ -1226,6 +1243,31 @@ pub(crate) mod tests {
         rv_mailauth_core::run(&cfg, &mut |e| s.apply(e), &cancel).unwrap();
         s.load_results();
         (s, out)
+    }
+
+    #[test]
+    fn successful_help_append_preserves_failed_message_review_warning() {
+        let (mut s, out) = sample_run("review-warning");
+        let log_dir = s.outcome.as_ref().unwrap().log_dir.clone();
+        let review = log_dir.join("review.jsonl");
+        // Block just the review append, leaving the message files readable.
+        std::fs::create_dir(&review).unwrap();
+        assert!(s.open_message(0));
+        let warning = s.review_error.clone().unwrap();
+        assert_eq!(s.ui_actions[0].0, "ui_message_viewed");
+        let queued = s.ui_actions.clone();
+
+        std::fs::remove_dir(&review).unwrap();
+        s.note_help("ui_help_opened", json!({}));
+        assert_eq!(rv_mailauth_core::review::verify(&log_dir), Ok(Some(1)));
+        assert!(
+            std::fs::read_to_string(review)
+                .unwrap()
+                .contains("ui_help_opened")
+        );
+        assert_eq!(s.ui_actions, queued);
+        assert_eq!(s.review_error, Some(warning));
+        let _ = std::fs::remove_dir_all(&out);
     }
 
     #[test]

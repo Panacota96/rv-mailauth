@@ -81,6 +81,103 @@ largest message parsed and messages analysed per mbox (`ui_worker_timeout_change
 recorded as `ui_interface_language_changed`. When RV Hub opens the app on a case folder, the log starts with
 `ui_case_dir_from_launcher`.
 
+## In-app help
+
+Click **How to use** in the top bar for help with the current screen. Switch between the review form and the message viewer inside the panel. **Open the guide** opens the local guide. Use **Close** or Escape to return.
+
+<!-- help:begin (generated from i18n help data: do not edit by hand) -->
+
+### Mail review
+
+Review .eml, .msg and .mbox files for signing, routing and impersonation signals. A valid DKIM signature does not identify the author.
+
+1. Add files or folders, drop them here or use a case with registered evidence.
+2. Select one or two hashes. Check the report language, output folder and trust settings.
+3. Supply archived keys if available. For offline work, disable timestamping and leave DNS queries off.
+4. Click Start review, then use Open on a message row to examine the findings.
+
+| Field (as shown) | What it means | Required? | What to enter | Invalid when |
+| --- | --- | --- | --- | --- |
+| **Interface language** | Changes window labels and help independently of the report language. | Optional (default: English) | Choose English, Español or Français. | - |
+| **1. Evidence** | Files and folders to review. A case run with an empty list uses the paths already in the registry. | Required | Add files or folders to the list, or supply a case folder. | Without a case folder, an empty list disables Start review. An empty case registry still needs at least one input. An inaccessible or unsupported path fails when the app collects the inputs. |
+| **Add files…** | Adds selected files to the evidence list. | Button | On Windows, choose one or more files in the picker. | - |
+| **Add folder…** | Adds a selected folder to the evidence list. | Button | On Windows, choose a folder in the picker. | - |
+| **…or type / paste a path and press Enter** | Takes a typed or pasted file or folder path. | Optional (default: Empty) | Enter one path, then press Enter or click Add path. | - |
+| **Add path** | Adds the path in the text box to the evidence list. | Button | Click after entering a path. Blank input has no effect. | - |
+| **x** | Removes one entry from the list without deleting the file or folder. | Button | Click x next to the entry. | - |
+| **Include subfolders** | Includes nested folders when collecting files from an input folder. | Optional (default: Ticked) | Tick to include subfolders. Clear to collect only files directly in the folder. | - |
+| **Case folder** | Uses a case folder for the run and locks the output location. RV Hub can prefill it. | Optional (default: Empty) | Type a folder path and leave the field to apply it, or use Browse on Windows. A new case also needs a Case ID. | A new case needs a Case ID. An existing case with an invalid log, registry, or conflicting Case ID is rejected. |
+| **Browse…** | Opens the picker for the case folder. | Button | On Windows, select a folder. | - |
+| **2. Hash algorithms (choose 1 or 2)** | Sets the hashes to compute per file. A case run may add or substitute an algorithm to compare with registered hashes. | Required | Select one or two. sha256 is selected initially. | The last selected box cannot be cleared. With two selected, the other boxes are disabled. |
+| **md5** | Computes the md5 hash for each file. | Optional (default: Unticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **sha1** | Computes the sha1 hash for each file. | Optional (default: Unticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **sha256** | Computes the sha256 hash for each file. | Optional (default: Ticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **sha512** | Computes the sha512 hash for each file. | Optional (default: Unticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **sha3-256** | Computes the sha3-256 hash for each file. | Optional (default: Unticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **blake3** | Computes the blake3 hash for each file. | Optional (default: Unticked) | Tick or clear within the one- or two-algorithm limit. | - |
+| **Report language** | Selects the languages of the statistics, technical reviews and summaries. The custody form follows the jurisdiction. | Optional (default: English) | Choose English, Español, Français or All three (EN + ES + FR). | - |
+| **Output folder** | Sets where the run writes its logs and reports. With a case folder, the app fills and locks this field. | Required | Without a case, enter or browse to a writable folder. The initial value is rakvor-out. | Without a case, an empty path disables Start review. An unwritable path fails during the run. |
+| **Browse…** | Opens the picker for the output folder of a standalone run. | Button | On Windows, select a folder. The button is hidden when a case folder is set. | - |
+| **Examiner** | Names the examiner in the audit log and reports. | Optional (default: Operating-system user) | Enter a name. Clearing it restores the operating-system user for the run. | - |
+| **Case ID** | Adds the case reference to the reports. For a new case it is saved in case.json. | Optional (default: Empty (needed only to create a case)) | Enter an ID when creating a case. An existing case supplies its stored ID and rejects a different one. | A new case is refused without an ID. An existing case is refused if the supplied ID differs from the saved one. |
+| **Custody form** | Selects the custody form. Colombia produces Spanish and English. France produces French and English. An existing case uses its saved jurisdiction. | Optional (default: Colombia (Fiscalía)) | Choose Colombia (Fiscalía) or France (scellé). | - |
+| **Trusted timestamp** | Requests an RFC 3161 timestamp for the audit chain head after the per-item reports, before the statistics report. | Optional (default: Ticked) | Tick to request a timestamp. Clear to skip the request. | - |
+| **TSA address** | Sets the address for the timestamp request. A failed request leaves the timestamp pending and the run can continue. | Optional (default: http://timestamp.digicert.com) | Enter the HTTP or HTTPS address of a timestamping authority. An empty address or an unsupported scheme leaves the timestamp pending. The field is editable when timestamping is enabled. | - |
+| **Signing certificate (.p12/.pfx)** | Supplies a PKCS#12 file for signing the generated PDFs. | Optional (default: Empty (unsigned PDFs)) | Enter the file path or use Browse on Windows. The app rejects a path that does not point to a file. | - |
+| **Browse…** | Opens the picker for a PKCS#12 signing file. | Button | On Windows, select a .p12 or .pfx file. | - |
+| **Certificate password** | Unlocks the PKCS#12 file. The password stays in memory and is never logged. | Optional (default: Empty) | Enter the file's password if it has one. The run fails if the file cannot be opened. | - |
+| **DKIM key file** | Supplies public keys for offline DKIM and ARC checks. | Optional (default: Empty) | Enter a path to a key file (selector._domainkey.domain and TXT) or zone file, then leave the field. | A supplied file must exist and be readable. |
+| **Browse…** | Selects the public key file. | Button | On Windows, pick a .txt, .zone or .db file. | - |
+| **Fetch today's DNS keys (weaker evidence)** | Queries current DNS for missing keys. Keys may have changed since delivery. | Optional (default: Unticked) | Tick to allow network queries. Each lookup is logged. | - |
+| **x** | Removes one reference domain. | Button | Click x beside the domain. | - |
+| **Own domains** | Sets reference domains for lookalike and display name checks. | Optional (default: Empty) | Enter one domain such as example.org, then press Enter. | Use at least two parts separated by dots, up to 253 bytes total. Each part needs 1 to 63 bytes of letters, digits or internal hyphens. |
+| **Add** | Adds the normalized domain to the list. | Button | Click after typing a domain. Blank or duplicate entries add nothing. | - |
+| **Extract attachments (attachments/ in each message folder)** | Writes attachment copies under attachments/ in each message folder. | Optional (default: Unticked) | Tick to save copies. Treat them as untrusted. | - |
+| **Clock skew tolerated (s)** | Allows for clock differences when comparing message times. | Optional (default: 300 s) | Select a value from the list. 0, 60, 300, 900, 3600, 86400. | - |
+| **mbox variant** | Controls how escaped From lines are read in mbox files. | Optional (default: mboxrd) | Choose mboxrd or mboxo to match the export. | - |
+| **All items** | Writes individual reports for all items. | Optional (default: All items) | Select one reporting mode. | - |
+| **Flagged items only** | Skips individual reports for items with status ok. Statistics still include them. | Optional (default: All items) | Select one reporting mode. | - |
+| **Worker limits (advanced)** | Shows limits for isolated message analysis. | Optional (default: Collapsed) | Click to show or hide the settings. | - |
+| **Timeout per worker invocation (s)** | Sets the time limit in seconds for each worker invocation. DNS lookups and repeated analysis can increase the total time for a message. | Optional (default: 120 s) | Select a value from the list. 30, 60, 120, 300, 600. | - |
+| **Memory per worker (MB)** | Sets the memory limit per worker. | Optional (default: 1024 MB) | Select a value from the list. 512, 1024, 2048, 4096, 8192. | - |
+| **Largest message parsed (MiB)** | Skips parsing messages above this size. | Optional (default: 200 MiB) | Select a value from the list. 25, 50, 100, 200, 1024. | - |
+| **Messages analysed per mbox** | Caps the number of messages analysed per mailbox file. | Optional (default: 50000) | Select a value from the list. 1000, 10000, 50000, 100000, 1000000. | - |
+| **Start review** | Starts the review. The evidence and run settings are locked while it runs. | Button | Click once there is a case folder or both an evidence entry and a nonblank output folder. Further validation takes place after clicking. | - |
+| **Cancel** | Requests a stop between files or chunks during hashing. If the output stage succeeds, the app writes partial reports from the available results. | Button | Click while the run is in progress. | - |
+| **Evidence IDs** | Shows the case evidence IDs and the recorded status for the listed items. | Optional (default: Expanded) | Click the heading to expand or collapse it when case results are available. | - |
+| **Open report** | Opens the HTML statistics report for the first selected report language. | Button | Click when a completed or cancelled run shows its results. | - |
+| **Open log folder** | Opens the run's log folder. | Button | Click when a completed or cancelled run shows its results. | - |
+| **Warnings** | Lists warnings from the run, including a failed timestamp request. | Optional (default: Collapsed) | Click the heading to expand or collapse it when warnings are present. | - |
+| **Results** | Lists files, messages, status and finding counts by severity. | Optional (default: Expanded) | Click to show or hide the table. | - |
+| **Open** | Compares headers.json and dkim.json with the logged digests before display. | Button | Click on a row with both outputs. A missing file or mismatch prevents display. | - |
+
+What it writes and shows:
+
+- Under the output folder, logs/RUN-ID/ contains audit.jsonl, hashes.csv and environment.json. See reports/RUN-ID/ for statistics.LANG.html and items/ for individual outputs.
+- Message folders under items/ can contain headers.json and dkim.json. Mailbox folders include mbox_index.json. Individual reports include technical.json and summary.json.
+- In a case, logs/ and reports/ are under runs/rv-mailauth/RUN-ID/. MailAuth compares evidence with the registry without registering it.
+- Successful log verification found no edited, deleted or reordered entry. Detecting truncation or a full rewrite needs an outside anchor.
+
+### Message viewer
+
+Inspect the saved message analysis without reopening the original email.
+
+1. Compare sender addresses, Received hops and UTC times.
+2. Check DKIM results, key sources, alignment and ARC. Read each finding and its limitations.
+3. Review headers and attachment hashes, then click Back to results.
+
+| Field (as shown) | What it means | Required? | What to enter | Invalid when |
+| --- | --- | --- | --- | --- |
+| **Interface language** | Changes window labels and help independently of the report language. | Optional (default: English) | Choose English, Español or Français. | - |
+| **Back to results** | Returns to the results table. | Button | Click to leave the message viewer. | - |
+
+What it writes and shows:
+
+- The run's log folder records message views and refusals in review.jsonl. If writing fails, the action is queued for the next run.
+
+The evidence is never modified: Rakvor tools only read it. Every result is a signal, not a verdict: it says what was observed, not what it proves.
+<!-- help:end -->
+
 ## Task 1: Analyse an email or a folder
 
 1. Check the build once on this PC: `rv-mailauth self-test` must print `PASS` for every algorithm (exit code 0).

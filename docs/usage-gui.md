@@ -7,6 +7,24 @@ label at once and is independent of the report language.
 
 ![Main window after a run of the sample evidence with SHA-256 + BLAKE3, the sample key file and an own domain](images/gui-main.png)
 
+## How to use
+
+Click **How to use** in the top bar for help with the current screen. Switch between the review form and the message viewer inside the panel. **Open the guide** opens the local guide. Use **Close** or Escape to return.
+
+Hover over a control to see its purpose. An asterisk marks required fields. A case can supply the evidence list and output location. Creating a case also requires a case ID. The [quick guide](quick-guide.md) uses the same field descriptions, defaults and validation rules.
+
+Help actions before a run enter its audit log. After results are available, they go to the run's review log. (`ui_help_opened`, `ui_help_screen_selected`, `ui_help_guide_opened`, `ui_help_closed`)
+
+```mermaid
+flowchart LR
+    A["How to use"] --> B["What this screen is for"]
+    B --> C["Steps"]
+    B --> D["Fields and buttons"]
+    B --> E["What it writes and shows"]
+    B --> F["Open the guide"]
+    F --> G["docs/quick-guide.md"]
+```
+
 ## Workflow
 
 ```mermaid
