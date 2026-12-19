@@ -44,7 +44,6 @@ pub const TOOL_NAME: &str = "rv-mailauth";
 /// release never changes Cargo.lock (CI builds with --locked).
 pub const TOOL_VERSION: &str = env!("RV_VERSION");
 
-/// This tool's place in a shared case folder (see docs/case-folder.md). The reference rv-mailauth is the
-/// INTAKE tool (it registers evidence); tools scaffolded from it are ANALYSIS tools (they verify every item
-/// against the registry). The scaffold flips this one constant together with `case_role` in .forge.json.
+/// This tool uses the analysis role in a shared case. RV HashInv owns evidence registration.
+/// See docs/case-folder.md for the distinction between intake and analysis.
 pub const CASE_ROLE: CaseRole = CaseRole::Analysis;
