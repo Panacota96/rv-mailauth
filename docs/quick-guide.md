@@ -93,7 +93,7 @@ Review .eml, .msg and .mbox files for signing, routing and impersonation signals
 
 1. Add files or folders, drop them here or use a case with registered evidence.
 2. Select one or two hashes. Check the report language, output folder and trust settings.
-3. Supply archived keys if available. For offline work, disable timestamping and leave DNS queries off.
+3. Supply archived keys if available. For offline work, disable timestamping and leave DNS queries off. To skip the update check too, set RV_NO_UPDATE_CHECK=1 before starting the app.
 4. Click Start review, then use Open on a message row to examine the findings.
 
 | Field (as shown) | What it means | Required? | What to enter | Invalid when |
@@ -123,7 +123,7 @@ Review .eml, .msg and .mbox files for signing, routing and impersonation signals
 | **Custody form** | Selects the custody form. Colombia produces Spanish and English. France produces French and English. An existing case uses its saved jurisdiction. | Optional (default: Colombia (Fiscalía)) | Choose Colombia (Fiscalía) or France (scellé). | - |
 | **Trusted timestamp** | Requests an RFC 3161 timestamp for the audit chain head after the per-item reports, before the statistics report. | Optional (default: Ticked) | Tick to request a timestamp. Clear to skip the request. | - |
 | **TSA address** | Sets the address for the timestamp request. A failed request leaves the timestamp pending and the run can continue. | Optional (default: http://timestamp.digicert.com) | Enter the HTTP or HTTPS address of a timestamping authority. An empty address or an unsupported scheme leaves the timestamp pending. The field is editable when timestamping is enabled. | - |
-| **Signing certificate (.p12/.pfx)** | Supplies a PKCS#12 file for signing the generated PDFs. | Optional (default: Empty (unsigned PDFs)) | Enter the file path or use Browse on Windows. The app rejects a path that does not point to a file. | - |
+| **Signing certificate (.p12/.pfx)** | Supplies a PKCS#12 file for signing the generated PDFs. The file must contain an RSA private key. | Optional (default: Empty (unsigned PDFs)) | Enter the file path or use Browse on Windows. The app rejects a path that does not point to a file. | - |
 | **Browse…** | Opens the picker for a PKCS#12 signing file. | Button | On Windows, select a .p12 or .pfx file. | - |
 | **Certificate password** | Unlocks the PKCS#12 file. The password stays in memory and is never logged. | Optional (default: Empty) | Enter the file's password if it has one. The run fails if the file cannot be opened. | - |
 | **DKIM key file** | Supplies public keys for offline DKIM and ARC checks. | Optional (default: Empty) | Enter a path to a key file (selector._domainkey.domain and TXT) or zone file, then leave the field. | A supplied file must exist and be readable. |
@@ -147,7 +147,7 @@ Review .eml, .msg and .mbox files for signing, routing and impersonation signals
 | **Evidence IDs** | Shows the case evidence IDs and the recorded status for the listed items. | Optional (default: Expanded) | Click the heading to expand or collapse it when case results are available. | - |
 | **Open report** | Opens the HTML statistics report for the first selected report language. | Button | Click when a completed or cancelled run shows its results. | - |
 | **Open log folder** | Opens the run's log folder. | Button | Click when a completed or cancelled run shows its results. | - |
-| **Warnings** | Lists warnings from the run, including a failed timestamp request. | Optional (default: Collapsed) | Click the heading to expand or collapse it when warnings are present. | - |
+| **Warnings** | Lists warnings from the run, including a failed timestamp request. | Optional (default: Expanded) | Click the heading to collapse or expand the list when warnings are present. | - |
 | **Results** | Lists files, messages, status and finding counts by severity. | Optional (default: Expanded) | Click to show or hide the table. | - |
 | **Open** | Compares headers.json and dkim.json with the logged digests before display. | Button | Click on a row with both outputs. A missing file or mismatch prevents display. | - |
 

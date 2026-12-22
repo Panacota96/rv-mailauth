@@ -98,7 +98,7 @@ Examinez les fichiers .eml, .msg et .mbox pour relever des indices sur les signa
 
 1. Ajoutez des fichiers ou des dossiers, déposez-les ici ou utilisez une affaire avec des éléments enregistrés.
 2. Sélectionnez un ou deux algorithmes de hachage. Vérifiez la langue des rapports, le dossier de sortie et les paramètres de confiance.
-3. Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées.
+3. Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées. Pour éviter aussi la recherche de mises à jour, définissez RV_NO_UPDATE_CHECK=1 avant de lancer l'application.
 4. Cliquez sur Lancer l'analyse, puis sur Ouvrir dans la ligne d'un message pour examiner les constats.
 
 | Champ (tel qu'affiché) | Ce qu'il signifie | Obligatoire ? | Quoi saisir | Invalide si |
@@ -128,7 +128,7 @@ Examinez les fichiers .eml, .msg et .mbox pour relever des indices sur les signa
 | **Fiche de possession** | Sélectionne la fiche de chaîne de conservation. Pour la Colombie, elle est produite en espagnol et en anglais. Pour la France, elle est produite en français et en anglais. Une affaire existante utilise sa juridiction enregistrée. | Facultatif (par défaut : Colombie (Fiscalía)) | Choisissez Colombie (Fiscalía) ou France (scellé). | - |
 | **Horodatage de confiance** | Demande un horodatage RFC 3161 de la dernière empreinte de la chaîne d'audit après les rapports par élément et avant le rapport statistique. | Facultatif (par défaut : Cochée) | Cochez la case pour demander l'horodatage. Décochez-la pour omettre la requête. | - |
 | **Adresse de la TSA** | Indique l'adresse à laquelle envoyer la requête d'horodatage. En cas d'échec de la requête, l'horodatage reste en attente et l'exécution peut se poursuivre. | Facultatif (par défaut : http://timestamp.digicert.com) | Saisissez l'adresse HTTP ou HTTPS d'une autorité d'horodatage. Une adresse vide ou un schéma non pris en charge laisse l'horodatage en attente. Le champ est modifiable si l'horodatage est activé. | - |
-| **Certificat de signature (.p12/.pfx)** | Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés. | Facultatif (par défaut : Vide (PDF non signés)) | Saisissez le chemin du fichier ou utilisez Parcourir sous Windows. L'application refuse un chemin qui ne mène pas à un fichier. | - |
+| **Certificat de signature (.p12/.pfx)** | Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés. Le fichier doit contenir une clé privée RSA. | Facultatif (par défaut : Vide (PDF non signés)) | Saisissez le chemin du fichier ou utilisez Parcourir sous Windows. L'application refuse un chemin qui ne mène pas à un fichier. | - |
 | **Parcourir…** | Ouvre le sélecteur du fichier de signature PKCS#12. | Bouton | Sous Windows, sélectionnez un fichier .p12 ou .pfx. | - |
 | **Mot de passe du certificat** | Permet d'ouvrir le fichier PKCS#12. Le mot de passe reste en mémoire et ne figure jamais dans les journaux. | Facultatif (par défaut : Vide) | Saisissez le mot de passe du fichier s'il en a un. L'exécution échoue si le fichier ne peut pas être ouvert. | - |
 | **Fichier de clés DKIM** | Fournit les clés publiques pour vérifier DKIM et ARC hors ligne. | Facultatif (par défaut : Vide) | Saisissez le chemin du fichier de clés (selector._domainkey.domain et TXT) ou de zone, puis quittez le champ. | Le fichier indiqué doit exister et être lisible. |
@@ -152,7 +152,7 @@ Examinez les fichiers .eml, .msg et .mbox pour relever des indices sur les signa
 | **ID des éléments** | Affiche les identifiants des éléments de l'affaire et le statut enregistré pour les éléments de la liste. | Facultatif (par défaut : Dépliée) | Cliquez sur le titre pour déplier ou replier la liste lorsque les résultats de l'affaire sont disponibles. | - |
 | **Ouvrir le rapport** | Ouvre le rapport statistique HTML dans la première langue de rapport sélectionnée. | Bouton | Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés. | - |
 | **Ouvrir le dossier des journaux** | Ouvre le dossier des journaux de l'exécution. | Bouton | Cliquez lorsque les résultats d'une exécution terminée ou annulée sont affichés. | - |
-| **Avertissements** | Liste les avertissements de l'exécution, notamment l'échec éventuel de la requête d'horodatage. | Facultatif (par défaut : Repliée) | Cliquez sur le titre pour déplier ou replier la liste lorsque des avertissements sont présents. | - |
+| **Avertissements** | Liste les avertissements de l'exécution, notamment l'échec éventuel de la requête d'horodatage. | Facultatif (par défaut : Dépliée) | Cliquez sur le titre pour replier ou déplier la liste lorsque des avertissements sont présents. | - |
 | **Résultats** | Affiche les fichiers, les messages, leur statut et le nombre de constats par gravité. | Facultatif (par défaut : Déplié) | Cliquez pour afficher ou masquer le tableau. | - |
 | **Ouvrir** | Compare headers.json et dkim.json aux empreintes consignées avant affichage. | Bouton | Cliquez sur une ligne avec les deux sorties. Un fichier absent ou une différence empêche l'affichage. | - |
 

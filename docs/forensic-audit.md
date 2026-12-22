@@ -213,7 +213,10 @@ flowchart LR
 
 - Files are opened with read-only access; modification times are compared before and after hashing
   (`mtime_unchanged` in `item_hashed`).
-- Symbolic links are never followed (no escape outside the selected folders).
+- Folder scans never follow symbolic links or junctions. Each skipped entry produces an
+  `input_entry_skipped` audit record with `path` and `kind` (`symlink`, `junction` or `other`).
+  The `input_entries_skipped` progress event carries the count and up to three examples.
+  `statistics.json` records `totals.input_entries_skipped` separately from errors and findings.
 - Each message is parsed by a worker process that receives the file path read-only and writes only into its item
   folder; the parent records every file it wrote. An mbox is never rewritten or split into files: its messages are
   read in place at their offsets.

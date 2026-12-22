@@ -97,7 +97,7 @@ Revise archivos .eml, .msg y .mbox en busca de indicios sobre firmas, rutas y su
 
 1. Añada archivos o carpetas, arrástrelos aquí o use un caso con pruebas registradas.
 2. Elija uno o dos algoritmos hash. Revise el idioma, la carpeta de salida y los ajustes de confianza.
-3. Indique las claves archivadas si las tiene. Para trabajar sin conexión, desactive el sello de tiempo y mantenga desactivadas las consultas DNS.
+3. Indique las claves archivadas si las tiene. Para trabajar sin conexión, desactive el sello de tiempo y mantenga desactivadas las consultas DNS. Para evitar también la búsqueda de actualizaciones, defina RV_NO_UPDATE_CHECK=1 antes de iniciar la aplicación.
 4. Pulse Iniciar revisión y después Abrir en la fila de un mensaje para examinar los hallazgos.
 
 | Campo (como se ve) | Qué significa | ¿Obligatorio? | Qué escribir | No es válido si |
@@ -127,7 +127,7 @@ Revise archivos .eml, .msg y .mbox en busca de indicios sobre firmas, rutas y su
 | **Formato de custodia** | Selecciona el formulario de cadena de custodia. Colombia lo genera en español e inglés, y Francia en francés e inglés. En un caso existente se usa la jurisdicción guardada. | Opcional (por defecto: Colombia (Fiscalía)) | Elija Colombia (Fiscalía) o Francia (scellé). | - |
 | **Sello de tiempo confiable** | Solicita un sello de tiempo RFC 3161 para la última huella de la cadena de auditoría después de los informes de cada elemento y antes del informe de estadísticas. | Opcional (por defecto: Marcada) | Marque la casilla para solicitar el sello o desmárquela para omitir la solicitud. | - |
 | **Dirección de la TSA** | Indica a qué dirección se envía la solicitud de sellado. Si la solicitud falla, el sello queda pendiente y la ejecución puede continuar. | Opcional (por defecto: http://timestamp.digicert.com) | Introduzca la dirección HTTP o HTTPS de una autoridad de sellado de tiempo. Una dirección vacía o un esquema no admitido deja el sello pendiente. El campo se puede editar cuando el sellado está activado. | - |
-| **Certificado de firma (.p12/.pfx)** | Indica qué archivo PKCS#12 se usa para firmar los PDF generados. | Opcional (por defecto: Vacío (PDF sin firma)) | Escriba la ruta al archivo o use Examinar en Windows. La aplicación rechaza una ruta que no apunta a un archivo. | - |
+| **Certificado de firma (.p12/.pfx)** | Indica qué archivo PKCS#12 se usa para firmar los PDF generados. El archivo debe contener una clave privada RSA. | Opcional (por defecto: Vacío (PDF sin firma)) | Escriba la ruta al archivo o use Examinar en Windows. La aplicación rechaza una ruta que no apunta a un archivo. | - |
 | **Examinar…** | Abre el selector del archivo de firma PKCS#12. | Botón | En Windows, seleccione un archivo .p12 o .pfx. | - |
 | **Contraseña del certificado** | Permite abrir el archivo PKCS#12. La contraseña se mantiene en memoria y nunca se registra. | Opcional (por defecto: Vacío) | Introduzca la contraseña del archivo si tiene una. La ejecución falla si el archivo no se puede abrir. | - |
 | **Archivo de claves DKIM** | Proporciona claves públicas para comprobar DKIM y ARC sin conexión. | Opcional (por defecto: Vacío) | Escriba la ruta de un archivo de claves (selector._domainkey.domain y TXT) o de zona y salga del campo. | El archivo indicado debe existir y ser legible. |
@@ -151,7 +151,7 @@ Revise archivos .eml, .msg y .mbox en busca de indicios sobre firmas, rutas y su
 | **ID de evidencia** | Muestra los ID de evidencia del caso y el estado registrado de los elementos de la lista. | Opcional (por defecto: Desplegada) | Haga clic en el encabezado para desplegar o plegar la lista cuando haya resultados del caso. | - |
 | **Abrir informe** | Abre el informe HTML de estadísticas en el primer idioma de informe seleccionado. | Botón | Haga clic cuando se muestren los resultados de una ejecución finalizada o cancelada. | - |
 | **Abrir carpeta de logs** | Abre la carpeta de registros de la ejecución. | Botón | Haga clic cuando se muestren los resultados de una ejecución finalizada o cancelada. | - |
-| **Advertencias** | Enumera las advertencias de la ejecución, incluida una solicitud de sello de tiempo fallida. | Opcional (por defecto: Plegada) | Haga clic en el encabezado para desplegar o plegar la lista cuando haya advertencias. | - |
+| **Advertencias** | Enumera las advertencias de la ejecución, incluida una solicitud de sello de tiempo fallida. | Opcional (por defecto: Desplegada) | Haga clic en el encabezado para plegar o desplegar la lista cuando haya advertencias. | - |
 | **Resultados** | Muestra archivos, mensajes, estados y recuentos de hallazgos por gravedad. | Opcional (por defecto: Desplegado) | Pulse para mostrar u ocultar la tabla. | - |
 | **Abrir** | Compara headers.json y dkim.json con los resúmenes registrados antes de mostrarlos. | Botón | Pulse en una fila con ambas salidas. Si falta un archivo o hay discrepancias, se impide la visualización. | - |
 
