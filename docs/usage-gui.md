@@ -25,6 +25,8 @@ flowchart LR
     F --> G["docs/quick-guide.md"]
 ```
 
+Folder scans skip symbolic links, junctions and special files. The warning and the statistics report show the count. The app lists up to three examples and `audit.jsonl` records every skipped entry. While a run is in progress the window ignores dropped files and folders and displays a notice. If the worker stops unexpectedly, the app marks the run as failed. Its folder is incomplete.
+
 ## Workflow
 
 ```mermaid

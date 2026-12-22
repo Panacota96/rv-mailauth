@@ -44,6 +44,7 @@
     "page": "Page",
     "of": "sur",
     "generated_by": "Généré par",
+    "input_entries_skipped": "Attention ! Liens et fichiers spéciaux ignorés ({count}). Voir audit.jsonl.",
     "flagged_only_note": "Les rapports par élément n’ont été écrits que pour les éléments ayant des constats au-dessus du niveau informatif (--item-reports flagged). Les éléments sans lien n’ont pas de dossier de rapport : leur statut et leur nombre de constats sont indiqués ici.",
     "item_report_not_written": "pas de rapport par élément : mode éléments signalés uniquement",
     "cancelled_note": "L'exécution a été annulée par l'utilisateur ; seuls les éléments traités avant l'annulation sont rapportés.",
@@ -359,6 +360,7 @@
     "sign_pass": "Mot de passe du certificat",
     "start": "Lancer l'analyse",
     "cancel": "Annuler",
+    "drop_ignored_running": "Dépôt ignoré car une analyse est en cours.",
     "cancelling": "Annulation : fin du fichier en cours, puis écriture des rapports partiels…",
     "files": "fichiers",
     "elapsed": "Temps écoulé",
@@ -371,6 +373,7 @@
     "findings": "constatations",
     "open_report": "Ouvrir le rapport",
     "open_logs": "Ouvrir le dossier des journaux",
+    "worker_interrupted": "Le traitement s’est arrêté de manière inattendue. Le dossier d’exécution est incomplet.",
     "warnings": "Avertissements",
     "lang_all": "Les trois (EN + ES + FR)",
     "case_dir": "Dossier de l'affaire",
@@ -502,6 +505,7 @@
       "guide": "Guide complet (français)",
       "guide_file": "quick-guide.fr.md",
       "guide_open": "Ouvrir le guide",
+      "guide_launch_failed": "Impossible de lancer le lecteur du guide.",
       "guide_missing": "Introuvable à côté de ce programme (copie portable ou version de développement) : voir docs/quick-guide.fr.md dans le zip de la version ou le dépôt.",
       "escape": "La touche Échap ferme aussi ce panneau."
     },
@@ -511,7 +515,7 @@
       "steps": [
         "Ajoutez des fichiers ou des dossiers, déposez-les ici ou utilisez une affaire avec des éléments enregistrés.",
         "Sélectionnez un ou deux algorithmes de hachage. Vérifiez la langue des rapports, le dossier de sortie et les paramètres de confiance.",
-        "Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées.",
+        "Indiquez les clés archivées si disponibles. Pour travailler hors ligne, désactivez l'horodatage et laissez les requêtes DNS désactivées. Pour éviter aussi la recherche de mises à jour, définissez RV_NO_UPDATE_CHECK=1 avant de lancer l'application.",
         "Cliquez sur Lancer l'analyse, puis sur Ouvrir dans la ligne d'un message pour examiner les constats."
       ],
       "outputs": [
@@ -697,7 +701,7 @@
           "validation": ""
         },
         "sign_cert": {
-          "meaning": "Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés.",
+          "meaning": "Désigne le fichier PKCS#12 à utiliser pour signer les PDF générés. Le fichier doit contenir une clé privée RSA.",
           "input": "Saisissez le chemin du fichier ou utilisez Parcourir sous Windows. L'application refuse un chemin qui ne mène pas à un fichier.",
           "required": "no",
           "default": "Vide (PDF non signés)",
@@ -866,9 +870,9 @@
         },
         "warnings": {
           "meaning": "Liste les avertissements de l'exécution, notamment l'échec éventuel de la requête d'horodatage.",
-          "input": "Cliquez sur le titre pour déplier ou replier la liste lorsque des avertissements sont présents.",
+          "input": "Cliquez sur le titre pour replier ou déplier la liste lorsque des avertissements sont présents.",
           "required": "no",
-          "default": "Repliée",
+          "default": "Dépliée",
           "validation": ""
         },
         "results": {
