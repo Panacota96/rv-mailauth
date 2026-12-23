@@ -232,7 +232,7 @@ evidencia, cada hallazgo y cada hash de informe por elemento registrados antes d
 | TSA accesible | `timestamp_obtained`; archivos `timestamp-NNNNN.tsr` y `.json` en la carpeta de logs; el informe estadístico muestra la hora | Verifique con OpenSSL (abajo) |
 | Sin red | `timestamp_pending`; la ejecución termina; advertencia en el informe estadístico y en la consola | Más tarde, con red: `rv-mailauth timestamp <carpeta de logs>` |
 | `--no-timestamp` / `RV_NO_TIMESTAMP=1` / casilla desmarcada en la GUI | No hay solicitud | Use `rv-mailauth timestamp` más tarde si hace falta |
-| Cadena rota | `rv-mailauth timestamp` se niega (salida 3): no se agrega sello de tiempo a un log roto | Investigue; no repare |
+| Cadena rota | `rv-mailauth timestamp` se niega (salida 3): no se agrega sello de tiempo a un log con la cadena rota | Investigue; no repare |
 
 `verify-log` verifica el hash del token, que cubra la cabeza registrada y la firma CMS de la TSA
 (`TSA signature valid (signer: …)`). La cadena del certificado de la TSA solo se valida con `--tsa-ca`:
