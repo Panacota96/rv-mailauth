@@ -47,6 +47,26 @@ flowchart TB
     GUI -. "read back a finished run" .-> AU
 ```
 
+## Developer walkthrough
+
+[Core API](../src/core/src/lib.rs) · [Reading run records](theory.md#how-to-interpret-a-run-record)
+
+**Can the signing domain align while the signature remains unresolved?**
+
+Alignment compares domain names. Signature verification also requires the public key for the selector. An offline key set can be incomplete.
+
+Read [B6 Offline key injection and the online mode](theory.md#b6-offline-key-injection-and-the-online-mode) and inspect [dkim.rs](../src/core/src/dkim.rs).
+Before running the test, predict which result the caller should surface and which conclusion would
+require more evidence. From the repository root, after [setting up the build](development.md), run
+
+```sh
+cargo test --locked -p rv-mailauth-core --lib unsigned_and_unknown_key_messages
+```
+
+Expect one matching test to pass. A run with zero matching tests leaves this example unchecked.
+
+The unsigned example has no signatures. The signed example has one aligned domain and `key_not_available`. Neither result establishes the author's identity.
+
 ## Modules
 
 | Module | Responsibility |
