@@ -661,7 +661,7 @@ impl GuiState {
                 format!(
                     "{}  {}  \u{2014} {}",
                     e.evidence_id.as_deref().unwrap_or("\u{2014}"),
-                    file_name(&e.path),
+                    one_line(&file_name(&e.path)),
                     match previous {
                         Some(id) => c
                             .label("case_status_registered_changed")
@@ -719,6 +719,9 @@ impl GuiState {
         let case_id = Some(self.case_id.trim().to_string()).filter(|s| !s.is_empty());
         if self.out_locked() {
             let dir = PathBuf::from(self.case_dir.trim());
+            if self.inputs.is_empty() && rv_mailauth_core::run::case_has_no_evidence(&dir) {
+                return Err(self.tr("case_without_evidence"));
+            }
             if case_id.is_none() && !dir.join("case.json").exists() {
                 return Err(self.tr("new_case_needs_id"));
             }
@@ -1181,19 +1184,22 @@ pub struct FindingText {
 }
 
 /// Text from the evidence on one short line of the window: line breaks, other control characters and characters that
-/// change the reading direction are shown as \u{FFFD}. The reports keep the full text.
-fn one_line(text: &str) -> String {
+/// are invisible or change the reading direction are shown as \u{FFFD}. The reports keep the full text.
+pub fn one_line(text: &str) -> String {
     const SHOWN: usize = 400;
     let mut out: String = text
         .chars()
         .take(SHOWN)
         .map(|c| match c {
             c if c.is_control() => '\u{FFFD}',
-            '\u{200E}'
+            '\u{061C}'
+            | '\u{200B}'
+            | '\u{200E}'
             | '\u{200F}'
-            | '\u{061C}'
             | '\u{2028}'..='\u{202E}'
-            | '\u{2066}'..='\u{2069}' => '\u{FFFD}',
+            | '\u{2060}'
+            | '\u{2066}'..='\u{2069}'
+            | '\u{FEFF}' => '\u{FFFD}',
             c => c,
         })
         .collect();
@@ -1227,6 +1233,7 @@ pub(crate) mod tests {
     #[test]
     fn evidence_text_stays_on_one_short_line() {
         assert_eq!(one_line("a\nb\u{202E}c.txt"), "a\u{FFFD}b\u{FFFD}c.txt");
+        assert_eq!(one_line("a\u{200B}b\u{FEFF}"), "a\u{FFFD}b\u{FFFD}");
         assert_eq!(one_line("acta \u{00F1}.pdf"), "acta \u{00F1}.pdf");
         assert_eq!(one_line(&"x".repeat(5_000_000)).chars().count(), 401);
     }
@@ -1388,6 +1395,8 @@ pub(crate) mod tests {
             let mut s = GuiState::default();
             s.set_ui_lang(lang);
             s.set_case_dir(&d.path().join("new-case").display().to_string());
+            assert_eq!(s.to_config().unwrap_err(), s.tr("case_without_evidence"));
+            s.add_input(ev.clone());
             assert_eq!(s.to_config().unwrap_err(), s.tr("new_case_needs_id"));
         }
     }

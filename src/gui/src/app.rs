@@ -939,7 +939,7 @@ impl HashInvApp {
             .default_open(true)
             .show(ui, |ui| {
                 for w in &self.state.warnings {
-                    ui.label(w);
+                    ui.label(crate::state::one_line(w));
                 }
             });
             self.help
@@ -1255,7 +1255,7 @@ impl HashInvApp {
                                     (Some(_), None) => format!("    {}", r.name),
                                     _ => r.name.clone(),
                                 };
-                                ui.label(name);
+                                ui.label(crate::state::one_line(&name));
                                 ui.weak(&r.detected_type);
                                 ui.colored_label(
                                     status_color(&r.status),
@@ -1312,7 +1312,11 @@ impl HashInvApp {
                     .strong()
                     .size(16.0),
             );
-            ui.label(egui::RichText::new(&m.title).strong().size(15.0));
+            ui.label(
+                egui::RichText::new(crate::state::one_line(&m.title))
+                    .strong()
+                    .size(15.0),
+            );
         });
         ui.horizontal_wrapped(|ui| {
             ui.colored_label(GREEN, tr("digest_ok"));
@@ -1351,10 +1355,11 @@ impl HashInvApp {
             .show(ui, |ui| {
                 for a in &m.addresses {
                     ui.label(tr(a.role));
+                    let value = crate::state::one_line(&a.value);
                     if a.mismatch {
-                        ui.colored_label(AMBER, format!("{}   ({})", a.value, tr("addr_mismatch")));
+                        ui.colored_label(AMBER, format!("{}   ({})", value, tr("addr_mismatch")));
                     } else {
-                        ui.label(&a.value);
+                        ui.label(value);
                     }
                     ui.end_row();
                 }
@@ -1488,7 +1493,7 @@ impl HashInvApp {
     fn hop_row(&self, ui: &mut egui::Ui, x: &HopView) {
         let tr = |k: &str| self.state.tr(k);
         ui.monospace(x.position.to_string());
-        ui.label(format!("{} -> {}", x.from, x.by))
+        ui.label(crate::state::one_line(&format!("{} -> {}", x.from, x.by)))
             .on_hover_text(x.with.clone());
         let zone = x
             .tz_offset_min
@@ -1579,7 +1584,7 @@ impl HashInvApp {
                         ui.monospace(a.index.to_string());
                         ui.label(format!(
                             "{}  ({})",
-                            a.file_name.clone().unwrap_or_else(|| "-".into()),
+                            crate::state::one_line(a.file_name.as_deref().unwrap_or("-")),
                             a.content_type
                         ));
                         ui.monospace(a.size.to_string());
