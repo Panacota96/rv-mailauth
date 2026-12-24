@@ -82,6 +82,7 @@
     "jurisdiction": "Jurisdicción",
     "evidence_id": "ID de evidencia",
     "case_registry": "Registro del caso",
+    "case_status_registered_changed": "CONTENIDO NUEVO en una ruta registrada antes como {previous}: registrado con un ID nuevo",
     "case_status_registered": "Registrado en la recepción por esta ejecución",
     "case_status_already_registered": "Ya registrado (misma ruta, mismo contenido)",
     "case_status_verified": "Verificado: idéntico a la evidencia registrada",
@@ -329,6 +330,19 @@
     "intake_date": "Registrado en la recepción (UTC)"
   },
   "ui": {
+    "need_evidence": "Agregue evidencia o elija una carpeta de caso para empezar.",
+    "need_out": "Elija una carpeta de salida para empezar.",
+    "need_tsa": "Escriba la dirección de la TSA o desmarque el sello de tiempo confiable.",
+    "inputs_missing": "No encontrado. Revise la ruta o conecte la unidad, o quítelo de la lista. No se leyó ningún archivo:",
+    "out_inside_evidence": "Los resultados se escribirían dentro de la carpeta de evidencia {folder}. Elija una carpeta de salida o de caso fuera de la evidencia. No se escribió nada.",
+    "new_case_needs_id": "Esta carpeta aún no es un caso. Complete el ID del caso (sección 3) para crearlo.",
+    "result_outdated": "Resultado de la ejecución anterior. La evidencia o los ajustes cambiaron después: inicie la revisión de nuevo.",
+    "more_findings": "No se muestran aquí: {counts}. Consulte el informe.",
+    "tsa_request": "Solicitarlo (envía solo un hash al servidor de abajo)",
+    "ts_ok": "obtenido",
+    "ts_off": "no solicitado",
+    "ts_pending": "PENDIENTE: vea las advertencias",
+    "log_folder": "Carpeta de logs",
     "window_title": "Rakvor",
     "audit_note": "Cada acción queda registrada en un log de auditoría encadenado: al verificarlo se detecta una entrada editada, borrada o reordenada.",
     "evidence": "1. Evidencia",
@@ -649,14 +663,14 @@
           "meaning": "Define los idiomas de las estadísticas, los análisis técnicos y los resúmenes. El formulario de cadena de custodia sigue la jurisdicción.",
           "input": "Elija English, Español, Français o Los tres (EN + ES + FR).",
           "required": "no",
-          "default": "English",
+          "default": "El idioma de la interfaz",
           "validation": ""
         },
         "out_dir": {
           "meaning": "Determina dónde se guardan los registros y los informes. La aplicación completa y bloquea este campo cuando se indica una carpeta de caso.",
           "input": "Si trabaja sin un caso, escriba o elija una carpeta en la que pueda escribir. El valor inicial es rakvor-out.",
           "required": "yes",
-          "validation": "Sin una carpeta del caso, una ruta vacía desactiva Iniciar revisión. La ejecución falla si no se puede escribir en esa carpeta.",
+          "validation": "Sin una carpeta del caso, una ruta vacía desactiva Iniciar revisión. Una carpeta dentro de una carpeta de evidencia se rechaza antes de escribir nada. La ejecución falla si no se puede escribir en esa carpeta.",
           "default": ""
         },
         "browse_out": {
@@ -688,7 +702,7 @@
           "validation": ""
         },
         "tsa": {
-          "meaning": "Solicita un sello de tiempo RFC 3161 para la última huella de la cadena de auditoría después de los informes de cada elemento y antes del informe de estadísticas.",
+          "meaning": "Contacta el servidor de la dirección de la TSA y solicita un sello de tiempo RFC 3161 para la última huella de la cadena de auditoría (solo se envía un hash), después de los informes de cada elemento y antes del informe de estadísticas.",
           "input": "Marque la casilla para solicitar el sello o desmárquela para omitir la solicitud.",
           "required": "no",
           "default": "Marcada",
@@ -696,7 +710,7 @@
         },
         "tsa_url": {
           "meaning": "Indica a qué dirección se envía la solicitud de sellado. Si la solicitud falla, el sello queda pendiente y la ejecución puede continuar.",
-          "input": "Introduzca la dirección HTTP o HTTPS de una autoridad de sellado de tiempo. Una dirección vacía o un esquema no admitido deja el sello pendiente. El campo se puede editar cuando el sellado está activado.",
+          "input": "Introduzca la dirección HTTP o HTTPS de una autoridad de sellado de tiempo. Con el sellado activado, una dirección vacía desactiva Iniciar revisión; un esquema no admitido deja el sello pendiente. El campo se puede editar cuando el sellado está activado.",
           "required": "no",
           "default": "http://timestamp.digicert.com",
           "validation": ""

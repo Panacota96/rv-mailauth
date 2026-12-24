@@ -212,13 +212,11 @@ fn main() {
     let out = std::env::temp_dir().join("rv-mailauth-shot");
     let _ = std::fs::remove_dir_all(&out);
 
-    let mut s = GuiState {
-        timestamp: false,
-        actor: "Examiner".into(),
-        case_id: "DEMO-001".into(),
-        ..Default::default()
-    };
+    let mut s = GuiState::default();
     s.add_input(root.join("examples/sample/evidence"));
+    s.timestamp = false;
+    s.actor = "Examiner".into();
+    s.case_id = "DEMO-001".into();
     // Two algorithms, as the GUI contract shows (the other checkboxes are then disabled).
     s.toggle_algo(rv_mailauth_core::HashAlgo::Blake3)
         .expect("second algorithm");

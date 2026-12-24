@@ -34,7 +34,7 @@ El recorrido de carpetas omite los enlaces simbólicos, las uniones (junctions) 
 ```mermaid
 flowchart TD
     A["1 · Evidencia<br/>archivos, carpetas, arrastrar y soltar, o una carpeta del caso"] --> B["2 · Algoritmos de hash<br/>marque 1 o 2"]
-    B --> C["3 · Informes<br/>idioma, carpeta de salida, perito, ID del caso"]
+    B --> C["3 · Informes<br/>idioma, carpeta de salida (nunca dentro de una carpeta de evidencia), perito, ID del caso"]
     C --> T["4 · Confianza<br/>formato de custodia, sello de tiempo, certificado de firma"]
     T --> O["5 · Opciones<br/>archivo de claves DKIM, dominios propios, adjuntos,<br/>desfase de reloj, variante mbox, informes por elemento, límites del proceso"]
     O --> D["Iniciar revisión"]
@@ -52,12 +52,12 @@ flowchart TD
 | --- | --- |
 | **1. Evidencia** | *Agregar archivos…* y *Agregar carpeta…* abren los selectores de Windows; también puede arrastrar archivos o carpetas a la ventana (o al icono del `.exe` antes de que arranque), o pegar una ruta y pulsar Enter. *Incluir subcarpetas* está activada por defecto. `.eml`, `.msg` y `.mbox` se analizan como correo; los demás archivos se inventarían. **Carpeta del caso** enlaza la ejecución con una carpeta de caso compartida ([abajo](#carpeta-del-caso)). |
 | **2. Algoritmos de hash** | Marque uno o dos (md5, sha1, sha256, sha512, sha3-256, blake3). Con dos marcados, los demás se desactivan; el último no se puede desmarcar. |
-| **3. Informes** | Idioma de los informes (English, Español, Français o los tres), carpeta de salida, nombre del perito (por defecto su usuario de Windows), ID del caso opcional. |
-| **4. Confianza** | *Formato de custodia* (Colombia, Fiscalía / Francia, scellé), *Sello de tiempo confiable* (activado por defecto; dirección de la TSA editable), *Certificado de firma* (`.p12`/`.pfx`) y su contraseña (solo en memoria, nunca registrada) para que se firme cada PDF. |
+| **3. Informes** | Idioma de los informes (English, Español, Français o los tres; el de la interfaz hasta que elija otro), carpeta de salida, nombre del perito (por defecto su usuario de Windows), ID del caso opcional. |
+| **4. Confianza** | *Formato de custodia* (Colombia, Fiscalía / Francia, scellé), *Sello de tiempo confiable*: *Solicitarlo (envía solo un hash al servidor de abajo)*, activado por defecto; *Dirección de la TSA* se puede editar, *Certificado de firma* (`.p12`/`.pfx`) y su contraseña (solo en memoria, nunca registrada) para que se firme cada PDF. |
 | **5. Opciones** | *Archivo de claves DKIM*: las claves públicas aportadas por el perito (como las escribe `rv-mailauth keys import`); sin él, las firmas no se pueden comprobar sin red. *Consultar las claves DNS de hoy (evidencia más débil)*: solo para las claves que faltan en el archivo; cada consulta se audita y se marca `DKIM_KEY_FROM_CURRENT_DNS`. *Dominios propios*: los dominios de su organización para las comprobaciones de dominios parecidos y de nombre visible (agregar / quitar con **x**). *Extraer los adjuntos*, *Desfase de reloj tolerado* (s), *Variante mbox* (mboxrd / mboxo), *Informes por elemento* (todos los elementos / solo elementos señalados), y en *Límites del proceso de análisis (avanzado)*: tiempo por mensaje, memoria por proceso, mensaje más grande analizado, mensajes analizados por mbox. |
 | **Iniciar revisión / Cancelar** | Iniciar se habilita en cuanto hay evidencia (o una carpeta del caso). Durante una ejecución los ajustes quedan bloqueados y el botón pasa a ser *Cancelar*. Cerrar la ventana durante una ejecución también la cancela: la ventana sigue abierta hasta completar los informes parciales y el registro de auditoría (una solicitud de sello de tiempo pendiente puede tardar hasta 15 segundos, y un archivo en un almacenamiento que no responde, más). Si la propia ejecución falla o no se puede completar el registro del caso, se muestra el error y hay que cerrar la ventana otra vez. |
 | **Progreso** | Barra por bytes procesados, archivos hechos / total, tiempo transcurrido y tiempo restante estimado; debajo, el archivo que se está leyendo. |
-| **Resultado** | Conteos (archivos, errores, hallazgos alto / medio / bajo / info), **Abrir informe** (página de estadísticas en el idioma de los informes) y **Abrir carpeta de logs**, luego la tabla **Resultados**: una fila por archivo y una fila sangrada por mensaje de un mbox (`12.2  12-mailbox.mbox #2 @1372`), con tipo, estado y conteos de hallazgos. |
+| **Resultado** | Conteos (archivos, errores, hallazgos por severidad), cada hallazgo de severidad alta o media con su archivo, el estado del sello de tiempo y la carpeta de logs, **Abrir informe** (página de estadísticas en el idioma de los informes) y **Abrir carpeta de logs**, luego la tabla **Resultados**: una fila por archivo y una fila sangrada por mensaje de un mbox (`12.2  12-mailbox.mbox #2 @1372`), con tipo, estado y conteos de hallazgos. |
 
 ## El visor de mensajes
 
