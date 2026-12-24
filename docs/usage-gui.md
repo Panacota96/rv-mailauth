@@ -53,7 +53,7 @@ flowchart TD
 | **3. Reports** | Report language (English, Español, Français, or all three), output folder, examiner name (defaults to your Windows user), optional case ID. |
 | **4. Trust** | *Custody form* (Colombia, Fiscalía / France, scellé), *Trusted timestamp* (on by default; TSA address editable), *Signing certificate* (`.p12`/`.pfx`) and its password (kept in memory only, never logged) so every PDF is signed. |
 | **5. Options** | *DKIM key file* — the public keys supplied by the examiner (as written by `rv-mailauth keys import`); without it signatures cannot be checked offline. *Fetch today's DNS keys (weaker evidence)* — only for keys missing from the file; every lookup is audited and flagged `DKIM_KEY_FROM_CURRENT_DNS`. *Own domains* — your organisation's domains for the lookalike and display-name checks (add / remove with **x**). *Extract attachments*, *Clock skew tolerated* (s), *mbox variant* (mboxrd / mboxo), *Item reports* (all items / flagged items only), and under *Worker limits (advanced)*: timeout per message, memory per worker, largest message parsed, messages analysed per mbox. |
-| **Start review / Cancel** | Start is enabled once evidence (or a case folder) is set. During a run the settings are locked and the button becomes *Cancel*. |
+| **Start review / Cancel** | Start is enabled once evidence (or a case folder) is set. During a run the settings are locked and the button becomes *Cancel*. Closing the window during a run also cancels it: the window stays until the partial reports and the audit log are complete (a pending timestamp request can take up to 15 seconds, and a file on a storage device that does not answer, longer). If the run itself fails or the case log cannot be completed, the error is shown and you close the window again. |
 | **Progress** | Bar by bytes processed, files done / total, elapsed time and estimated time remaining; the file being read below. |
 | **Result** | Counts (files, errors, findings high / medium / low / info), **Open report** (statistics page in the report language) and **Open log folder**, then the **Results** table: one row per file and one indented row per mbox message (`12.2  12-mailbox.mbox #2 @1372`), with type, status and finding counts. |
 
@@ -124,6 +124,7 @@ viewing after the run goes to the run's review log.
 | Email options | `ui_dkim_keys_changed`, `ui_online_dns_changed`, `ui_own_domain_added`, `ui_own_domain_removed`, `ui_extract_attachments_changed`, `ui_clock_skew_changed`, `ui_mbox_variant_changed`, `ui_item_reports_changed`, `ui_worker_timeout_changed`, `ui_worker_memory_changed`, `ui_max_message_size_changed`, `ui_max_mbox_messages_changed` |
 | Press Start | `ui_start_clicked` (final settings) |
 | Press Cancel | `item_cancelled`, `run_cancelled` |
+| Close the window during a run | `run_cancelled` if files were still being processed, then `run_finished` |
 | Open a message after the run | `ui_message_viewed` or `ui_message_refused` in `review.jsonl` |
 
 Errors during the run appear under **Warnings** and in the log as `item_error`. Validation messages shown before a
