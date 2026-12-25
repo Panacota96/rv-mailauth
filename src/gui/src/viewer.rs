@@ -248,8 +248,14 @@ pub struct MessageView {
     pub files: Vec<(String, String)>,
 }
 
+/// `name <address>`. A long name is shortened, so that it cannot push the real address out of sight; the reports keep it.
 fn addr_text(a: &MailAddress) -> String {
+    const NAME: usize = 80;
     match &a.name {
+        Some(n) if n.chars().nth(NAME).is_some() => {
+            let start: String = n.chars().take(NAME).collect();
+            format!("{start}\u{2026} <{}>", a.address)
+        }
         Some(n) if !n.is_empty() => format!("{} <{}>", n, a.address),
         _ => a.address.clone(),
     }
@@ -488,6 +494,30 @@ mod tests {
             date_utc: ts.map(|t| t.to_string()),
             ..Default::default()
         }
+    }
+
+    /// A long display name, even one that looks like an address itself, never hides the real address.
+    #[test]
+    fn a_long_display_name_keeps_the_address() {
+        let a = MailAddress {
+            name: Some(format!(
+                "Bank Support <help@bank.example>{}",
+                "x".repeat(500)
+            )),
+            address: "someone@other.example".into(),
+            ..Default::default()
+        };
+        let shown = addr_text(&a);
+        assert!(
+            shown.ends_with("\u{2026} <someone@other.example>"),
+            "{shown}"
+        );
+        assert!(shown.chars().count() < 120, "{shown}");
+        let short = MailAddress {
+            name: Some("Ana".into()),
+            ..a
+        };
+        assert_eq!(addr_text(&short), "Ana <someone@other.example>");
     }
 
     #[test]

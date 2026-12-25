@@ -53,6 +53,8 @@ pub struct HashInvApp {
     run_error: bool,
     started: Option<Instant>,
     notice: Option<String>,
+    /// The run just ended: bring its result or error into view once.
+    reveal: bool,
     themed: bool,
     /// Case folder being typed; applied (and audited) when the field loses focus.
     case_entry: String,
@@ -119,7 +121,9 @@ pub fn apply_theme(ctx: &egui::Context) {
     v.widgets.inactive.bg_fill = NIGHT2;
     v.widgets.inactive.weak_bg_fill = NIGHT2;
     v.widgets.hovered.bg_stroke = egui::Stroke::new(1.0, CYAN);
-    v.widgets.active.bg_fill = BLUE;
+    // A focused checkbox is drawn with the "active" fill: keep it dark, so that only a tick reads as "on".
+    v.widgets.active.bg_fill = NIGHT2;
+    v.widgets.active.bg_stroke = egui::Stroke::new(2.0, CYAN);
     ctx.set_visuals(v);
 }
 
@@ -139,6 +143,7 @@ impl HashInvApp {
             run_error: false,
             started: None,
             notice: None,
+            reveal: false,
             themed: false,
             case_entry: String::new(),
             dkim_entry: String::new(),
@@ -212,10 +217,16 @@ impl HashInvApp {
 
     fn start(&mut self, ctx: &egui::Context) {
         self.change_case();
-        let cfg: RunConfig = match self.state.to_config() {
+        let cfg: RunConfig = match self
+            .state
+            .missing_inputs()
+            .and_then(|()| self.state.to_config())
+        {
             Ok(c) => c,
             Err(e) => {
                 self.notice = Some(e);
+                self.reveal = true;
+                self.state.start_refused();
                 return;
             }
         };
@@ -319,6 +330,7 @@ impl HashInvApp {
             }
         }
         if finished {
+            self.reveal = true;
             self.rx = None;
             self.started = None;
             // Files can be dropped again: the refusal no longer applies.
@@ -451,7 +463,8 @@ impl HashInvApp {
         self.help.field_tip(heading, "main", "evidence");
         ui.label(self.state.tr("evidence_help"));
         ui.add_enabled_ui(enabled, |ui| {
-            ui.horizontal(|ui| {
+            // Wrapped: a row wider than a small window would push every text below it out of view.
+            ui.horizontal_wrapped(|ui| {
                 #[cfg(windows)]
                 {
                     let r = ui.button(self.state.tr("add_files"));
@@ -687,6 +700,7 @@ impl HashInvApp {
         Self::section_title(ui, self.state.tr("trust"));
         let tr = |k: &str| self.state.tr(k);
         let (l_co, l_fr, l_browse, l_tsa) = (tr("jur_co"), tr("jur_fr"), tr("browse"), tr("tsa"));
+        let l_tsa_request = tr("tsa_request");
         // Browse buttons are drawn on Windows only.
         let _ = &l_browse;
         let help = &self.help;
@@ -728,11 +742,13 @@ impl HashInvApp {
                         self.state.set_jurisdiction(j);
                     }
                     ui.end_row();
+                    let mut on = self.state.timestamp;
+                    let mut url = self.state.tsa_url.clone();
                     ui.label(&l_tsa);
+                    let c = help.field_tip(ui.checkbox(&mut on, &l_tsa_request), "main", "tsa");
+                    ui.end_row();
+                    ui.label(help.field_label("main", "tsa_url"));
                     ui.horizontal(|ui| {
-                        let mut on = self.state.timestamp;
-                        let mut url = self.state.tsa_url.clone();
-                        let c = help.field_tip(ui.checkbox(&mut on, ""), "main", "tsa");
                         let t = ui.add_enabled(
                             on,
                             egui::TextEdit::singleline(&mut url)
@@ -802,10 +818,20 @@ impl HashInvApp {
                     self.start(&ctx);
                 }
             }
-            if let Some(n) = &self.notice {
-                ui.colored_label(egui::Color32::from_rgb(0xFF, 0xB0, 0x40), n);
+            if self.notice.is_none()
+                && let Some(hint) = self.state.start_hint()
+            {
+                ui.weak(hint);
             }
         });
+        // A refusal comes first: it must not scroll out of view above an older result.
+        let result_top = ui.cursor().min;
+        if let Some(n) = &self.notice {
+            ui.colored_label(AMBER, n);
+        }
+        if self.state.result_is_outdated() {
+            ui.colored_label(AMBER, self.state.tr("result_outdated"));
+        }
         ui.add_space(6.0);
         ui.add(
             egui::ProgressBar::new(self.state.fraction())
@@ -819,14 +845,18 @@ impl HashInvApp {
             ui.weak(format!(
                 "{}: {}",
                 self.state.tr("now"),
-                self.state.current_item
+                crate::state::both_ends(&self.state.current_item)
             ));
         }
         match &self.state.phase {
             Phase::Failed(e) => {
                 ui.colored_label(
-                    egui::Color32::from_rgb(0xFF, 0x6B, 0x6B),
-                    format!("{}: {}", self.state.tr("failed"), e),
+                    RED,
+                    format!(
+                        "{}: {}",
+                        self.state.tr("failed"),
+                        crate::state::full_text(e)
+                    ),
                 );
             }
             Phase::Finished | Phase::Cancelled => {
@@ -839,16 +869,38 @@ impl HashInvApp {
                     };
                     ui.label(egui::RichText::new(title).color(CYAN).strong());
                     ui.label(format!(
-                        "{} {} \u{00B7} {} {} \u{00B7} {}: {} / {} / {} / {}",
+                        "{} {} \u{00B7} {} {} \u{00B7} {}: {}",
                         o.items,
                         self.state.tr("files"),
                         o.errors,
                         self.state.tr("errors"),
                         self.state.tr("findings"),
-                        o.high,
-                        o.medium,
-                        o.low,
-                        o.info
+                        self.state.severity_text(&o)
+                    ));
+                    for (severity, line, path) in self.state.notable_lines() {
+                        let color = if severity == Severity::High {
+                            RED
+                        } else {
+                            AMBER
+                        };
+                        ui.colored_label(color, line).on_hover_text(path);
+                    }
+                    if let Some(hidden) = self.state.hidden_text() {
+                        ui.colored_label(AMBER, hidden);
+                    }
+                    ui.label(format!(
+                        "{}: {}",
+                        self.state.tr("tsa"),
+                        self.state.tr(match self.state.run_timestamp.as_str() {
+                            "ok" => "ts_ok",
+                            "off" => "ts_off",
+                            _ => "ts_pending",
+                        })
+                    ));
+                    ui.label(format!(
+                        "{}: {}",
+                        self.state.tr("log_folder"),
+                        absolute(&o.log_dir)
                     ));
                     let lines = self.state.evidence_lines();
                     if !lines.is_empty() {
@@ -894,11 +946,18 @@ impl HashInvApp {
             .default_open(true)
             .show(ui, |ui| {
                 for w in &self.state.warnings {
-                    ui.label(w);
+                    ui.label(crate::state::one_line(w));
                 }
             });
             self.help
                 .field_tip(section.header_response, "main", "warnings");
+        }
+        if self.reveal && !self.state.is_running() {
+            // The start of the result, not its end: a long list of findings must not push the title out.
+            let r = egui::Rect::from_min_max(result_top, ui.cursor().min);
+            ui.scroll_to_rect(r, Some(egui::Align::Min));
+            self.reveal = false;
+            ui.ctx().request_repaint();
         }
     }
 }
@@ -1203,8 +1262,8 @@ impl HashInvApp {
                                     (Some(_), None) => format!("    {}", r.name),
                                     _ => r.name.clone(),
                                 };
-                                ui.label(name);
-                                ui.weak(&r.detected_type);
+                                ui.label(crate::state::one_line(&name));
+                                ui.weak(crate::state::one_line(&r.detected_type));
                                 ui.colored_label(
                                     status_color(&r.status),
                                     self.state.status_name(&r.status),
@@ -1260,7 +1319,11 @@ impl HashInvApp {
                     .strong()
                     .size(16.0),
             );
-            ui.label(egui::RichText::new(&m.title).strong().size(15.0));
+            ui.label(
+                egui::RichText::new(crate::state::one_line(&m.title))
+                    .strong()
+                    .size(15.0),
+            );
         });
         ui.horizontal_wrapped(|ui| {
             ui.colored_label(GREEN, tr("digest_ok"));
@@ -1299,11 +1362,14 @@ impl HashInvApp {
             .show(ui, |ui| {
                 for a in &m.addresses {
                     ui.label(tr(a.role));
-                    if a.mismatch {
-                        ui.colored_label(AMBER, format!("{}   ({})", a.value, tr("addr_mismatch")));
+                    let value = crate::state::full_text(&a.value);
+                    let text = if a.mismatch {
+                        egui::RichText::new(format!("{}   ({})", value, tr("addr_mismatch")))
+                            .color(AMBER)
                     } else {
-                        ui.label(&a.value);
-                    }
+                        egui::RichText::new(value)
+                    };
+                    ui.add(egui::Label::new(text).wrap());
                     ui.end_row();
                 }
             });
@@ -1387,8 +1453,8 @@ impl HashInvApp {
                     ui.end_row();
                     for s in &d.signatures {
                         ui.monospace(s.index.to_string());
-                        ui.monospace(&s.domain);
-                        ui.monospace(&s.selector);
+                        ui.monospace(crate::state::both_ends(&s.domain));
+                        ui.monospace(crate::state::both_ends(&s.selector));
                         ui.label(&s.algorithm);
                         let col = match s.result.as_str() {
                             "pass" => GREEN,
@@ -1397,7 +1463,9 @@ impl HashInvApp {
                             _ => GREY,
                         };
                         ui.colored_label(col, &s.result)
-                            .on_hover_text(s.reason.clone().unwrap_or_default());
+                            .on_hover_text(crate::state::full_text(
+                                s.reason.as_deref().unwrap_or_default(),
+                            ));
                         let src = match s.key_source.as_str() {
                             "key_file" => match s.key_line {
                                 Some(l) => format!("{} ({} {})", tr("key_file"), tr("line"), l),
@@ -1436,8 +1504,12 @@ impl HashInvApp {
     fn hop_row(&self, ui: &mut egui::Ui, x: &HopView) {
         let tr = |k: &str| self.state.tr(k);
         ui.monospace(x.position.to_string());
-        ui.label(format!("{} -> {}", x.from, x.by))
-            .on_hover_text(x.with.clone());
+        ui.label(format!(
+            "{} -> {}",
+            crate::state::both_ends(&x.from),
+            crate::state::both_ends(&x.by)
+        ))
+        .on_hover_text(crate::state::full_text(&x.with));
         let zone = x
             .tz_offset_min
             .map(|m| format!(" ({:+03}:{:02})", m / 60, (m % 60).abs()))
@@ -1446,7 +1518,7 @@ impl HashInvApp {
             "{}{}",
             x.date_utc
                 .clone()
-                .or_else(|| x.date_raw.clone())
+                .or_else(|| x.date_raw.as_deref().map(crate::state::both_ends))
                 .unwrap_or_else(|| "\u{2014}".into()),
             zone
         ));
@@ -1485,7 +1557,14 @@ impl HashInvApp {
                     ui.label(egui::RichText::new(&f.title).strong());
                     ui.weak(&f.code);
                 });
-                ui.add(egui::Label::new(format!("{}: {}", tr("shows"), f.shows)).wrap());
+                ui.add(
+                    egui::Label::new(format!(
+                        "{}: {}",
+                        tr("shows"),
+                        crate::state::full_text(&f.shows)
+                    ))
+                    .wrap(),
+                );
                 ui.add(
                     egui::Label::new(
                         egui::RichText::new(format!("{}: {}", tr("not_proves"), f.not_proves))
@@ -1504,7 +1583,12 @@ impl HashInvApp {
             .show(ui, |ui| {
                 for (k, v) in m.header_rows() {
                     ui.label(tr(&k));
-                    ui.add(egui::Label::new(egui::RichText::new(v).monospace()).wrap());
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(crate::state::full_text(&v)).monospace(),
+                        )
+                        .wrap(),
+                    );
                     ui.end_row();
                 }
             });
@@ -1527,8 +1611,8 @@ impl HashInvApp {
                         ui.monospace(a.index.to_string());
                         ui.label(format!(
                             "{}  ({})",
-                            a.file_name.clone().unwrap_or_else(|| "-".into()),
-                            a.content_type
+                            crate::state::both_ends(a.file_name.as_deref().unwrap_or("-")),
+                            crate::state::both_ends(&a.content_type)
                         ));
                         ui.monospace(a.size.to_string());
                         ui.monospace(&a.sha256);
@@ -1587,6 +1671,13 @@ impl HashInvApp {
             self.state.note_help(&action, details);
         }
     }
+}
+
+fn absolute(p: &Path) -> String {
+    std::path::absolute(p)
+        .unwrap_or_else(|_| p.to_path_buf())
+        .display()
+        .to_string()
 }
 
 impl Default for HashInvApp {

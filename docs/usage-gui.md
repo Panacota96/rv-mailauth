@@ -32,7 +32,7 @@ Folder scans skip symbolic links, junctions and special files. The warning and t
 ```mermaid
 flowchart TD
     A["1 · Evidence<br/>files, folders, drag and drop, or a case folder"] --> B["2 · Hash algorithms<br/>tick 1 or 2"]
-    B --> C["3 · Reports<br/>language, output folder, examiner, case ID"]
+    B --> C["3 · Reports<br/>language, output folder (never inside an evidence folder), examiner, case ID"]
     C --> T["4 · Trust<br/>custody form, timestamp, signing certificate"]
     T --> O["5 · Options<br/>DKIM key file, own domains, attachments,<br/>clock skew, mbox variant, item reports, worker limits"]
     O --> D["Start review"]
@@ -50,12 +50,12 @@ flowchart TD
 | --- | --- |
 | **1. Evidence** | *Add files…* and *Add folder…* open the Windows pickers; you can also drag files or folders onto the window (or onto the `.exe` icon before it starts), or paste a path and press Enter. *Include subfolders* is on by default. `.eml`, `.msg` and `.mbox` are analysed as email; other files are inventoried. **Case folder** links the run to a shared case folder ([below](#case-folder)). |
 | **2. Hash algorithms** | Tick one or two (md5, sha1, sha256, sha512, sha3-256, blake3). With two ticked, the others are disabled; the last one cannot be unticked. |
-| **3. Reports** | Report language (English, Español, Français, or all three), output folder, examiner name (defaults to your Windows user), optional case ID. |
-| **4. Trust** | *Custody form* (Colombia, Fiscalía / France, scellé), *Trusted timestamp* (on by default; TSA address editable), *Signing certificate* (`.p12`/`.pfx`) and its password (kept in memory only, never logged) so every PDF is signed. |
+| **3. Reports** | Report language (English, Español, Français, or all three; the interface language until you choose), output folder, examiner name (defaults to your Windows user), optional case ID. |
+| **4. Trust** | *Custody form* (Colombia, Fiscalía / France, scellé), *Trusted timestamp*: *Request it (sends only a hash to the server below)*, on by default; *TSA address* can be edited, *Signing certificate* (`.p12`/`.pfx`) and its password (kept in memory only, never logged) so every PDF is signed. |
 | **5. Options** | *DKIM key file* — the public keys supplied by the examiner (as written by `rv-mailauth keys import`); without it signatures cannot be checked offline. *Fetch today's DNS keys (weaker evidence)* — only for keys missing from the file; every lookup is audited and flagged `DKIM_KEY_FROM_CURRENT_DNS`. *Own domains* — your organisation's domains for the lookalike and display-name checks (add / remove with **x**). *Extract attachments*, *Clock skew tolerated* (s), *mbox variant* (mboxrd / mboxo), *Item reports* (all items / flagged items only), and under *Worker limits (advanced)*: timeout per message, memory per worker, largest message parsed, messages analysed per mbox. |
 | **Start review / Cancel** | Start is enabled once evidence (or a case folder) is set. During a run the settings are locked and the button becomes *Cancel*. Closing the window during a run also cancels it: the window stays until the partial reports and the audit log are complete (a pending timestamp request can take up to 15 seconds, and a file on a storage device that does not answer, longer). If the run itself fails or the case log cannot be completed, the error is shown and you close the window again. |
 | **Progress** | Bar by bytes processed, files done / total, elapsed time and estimated time remaining; the file being read below. |
-| **Result** | Counts (files, errors, findings high / medium / low / info), **Open report** (statistics page in the report language) and **Open log folder**, then the **Results** table: one row per file and one indented row per mbox message (`12.2  12-mailbox.mbox #2 @1372`), with type, status and finding counts. |
+| **Result** | Counts (files, errors, findings by severity), each high- and medium-severity finding with its file, the timestamp state and the log folder, **Open report** (statistics page in the report language) and **Open log folder**, then the **Results** table: one row per file and one indented row per mbox message (`12.2  12-mailbox.mbox #2 @1372`), with type, status and finding counts. |
 
 ## The message viewer
 

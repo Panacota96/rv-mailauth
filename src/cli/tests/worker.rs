@@ -131,8 +131,12 @@ fn worker_processes_match_in_process_and_contain_faults() {
     assert!(c.contains(&"PARSER_FAILED".to_string()));
     assert_eq!(worker["reason"], "timeout");
 
-    // 4. A worker that exceeds its memory cap (Job Object on Windows, RLIMIT_AS on Unix).
-    unsafe { std::env::set_var("RV_WORKER_TEST_FAULT", "oom") };
+    // 4. A worker that exceeds its memory cap (Job Object on Windows, RLIMIT_AS on Unix), with the normal time limit:
+    // on a busy computer the 1 s of step 3 can end before the allocation fails.
+    unsafe {
+        std::env::set_var("RV_WORKER_TEST_FAULT", "oom");
+        std::env::remove_var("RV_WORKER_TEST_TIMEOUT_S");
+    }
     let out = tempfile::tempdir().unwrap();
     let s = run_with(
         vec![evidence.join("02-clean-ed25519.eml")],
@@ -146,10 +150,7 @@ fn worker_processes_match_in_process_and_contain_faults() {
     let (c, worker) = &got["02-clean-ed25519.eml"];
     assert!(c.contains(&"PARSER_FAILED".to_string()));
     assert_eq!(worker["reason"], "memory_limit", "{worker}");
-    unsafe {
-        std::env::remove_var("RV_WORKER_TEST_FAULT");
-        std::env::remove_var("RV_WORKER_TEST_TIMEOUT_S");
-    }
+    unsafe { std::env::remove_var("RV_WORKER_TEST_FAULT") };
 
     // 5. The CLI binary uses worker processes by default (no option given).
     let out = tempfile::tempdir().unwrap();
