@@ -308,7 +308,10 @@ pub fn run(
     refuse_output_inside_input(cfg)?;
     if let Some(dir) = &cfg.case_dir
         && cfg.inputs.is_empty()
-        && cfg.input_list.is_none()
+        && cfg
+            .input_list
+            .as_deref()
+            .is_none_or(|l| crate::input::read_list(l).is_ok_and(|paths| paths.is_empty()))
         && cfg.evidence_ids.is_empty()
         && case_has_no_evidence(dir)
     {
@@ -1460,6 +1463,14 @@ mod tests {
             assert!(e.contains("no registered evidence"), "{e}");
         };
         refused();
+        assert!(!dir.exists());
+        let list = d.path().join("empty.txt");
+        std::fs::write(&list, "\n").unwrap();
+        let from_list = RunConfig {
+            input_list: Some(list),
+            ..c.clone()
+        };
+        assert!(run(&from_list, &mut |_| {}, &AtomicBool::new(false)).is_err());
         assert!(!dir.exists());
 
         // A case that exists, with an empty registry: its log does not grow.

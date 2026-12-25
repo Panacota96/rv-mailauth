@@ -845,12 +845,19 @@ impl HashInvApp {
             ui.weak(format!(
                 "{}: {}",
                 self.state.tr("now"),
-                self.state.current_item
+                crate::state::both_ends(&self.state.current_item)
             ));
         }
         match &self.state.phase {
             Phase::Failed(e) => {
-                ui.colored_label(RED, format!("{}: {}", self.state.tr("failed"), e));
+                ui.colored_label(
+                    RED,
+                    format!(
+                        "{}: {}",
+                        self.state.tr("failed"),
+                        crate::state::full_text(e)
+                    ),
+                );
             }
             Phase::Finished | Phase::Cancelled => {
                 if let Some(o) = self.state.outcome.clone() {
@@ -1256,7 +1263,7 @@ impl HashInvApp {
                                     _ => r.name.clone(),
                                 };
                                 ui.label(crate::state::one_line(&name));
-                                ui.weak(&r.detected_type);
+                                ui.weak(crate::state::one_line(&r.detected_type));
                                 ui.colored_label(
                                     status_color(&r.status),
                                     self.state.status_name(&r.status),
@@ -1355,12 +1362,14 @@ impl HashInvApp {
             .show(ui, |ui| {
                 for a in &m.addresses {
                     ui.label(tr(a.role));
-                    let value = crate::state::one_line(&a.value);
-                    if a.mismatch {
-                        ui.colored_label(AMBER, format!("{}   ({})", value, tr("addr_mismatch")));
+                    let value = crate::state::full_text(&a.value);
+                    let text = if a.mismatch {
+                        egui::RichText::new(format!("{}   ({})", value, tr("addr_mismatch")))
+                            .color(AMBER)
                     } else {
-                        ui.label(value);
-                    }
+                        egui::RichText::new(value)
+                    };
+                    ui.add(egui::Label::new(text).wrap());
                     ui.end_row();
                 }
             });
@@ -1444,8 +1453,8 @@ impl HashInvApp {
                     ui.end_row();
                     for s in &d.signatures {
                         ui.monospace(s.index.to_string());
-                        ui.monospace(&s.domain);
-                        ui.monospace(&s.selector);
+                        ui.monospace(crate::state::both_ends(&s.domain));
+                        ui.monospace(crate::state::both_ends(&s.selector));
                         ui.label(&s.algorithm);
                         let col = match s.result.as_str() {
                             "pass" => GREEN,
@@ -1454,7 +1463,9 @@ impl HashInvApp {
                             _ => GREY,
                         };
                         ui.colored_label(col, &s.result)
-                            .on_hover_text(s.reason.clone().unwrap_or_default());
+                            .on_hover_text(crate::state::full_text(
+                                s.reason.as_deref().unwrap_or_default(),
+                            ));
                         let src = match s.key_source.as_str() {
                             "key_file" => match s.key_line {
                                 Some(l) => format!("{} ({} {})", tr("key_file"), tr("line"), l),
@@ -1493,8 +1504,12 @@ impl HashInvApp {
     fn hop_row(&self, ui: &mut egui::Ui, x: &HopView) {
         let tr = |k: &str| self.state.tr(k);
         ui.monospace(x.position.to_string());
-        ui.label(crate::state::one_line(&format!("{} -> {}", x.from, x.by)))
-            .on_hover_text(x.with.clone());
+        ui.label(format!(
+            "{} -> {}",
+            crate::state::both_ends(&x.from),
+            crate::state::both_ends(&x.by)
+        ))
+        .on_hover_text(crate::state::full_text(&x.with));
         let zone = x
             .tz_offset_min
             .map(|m| format!(" ({:+03}:{:02})", m / 60, (m % 60).abs()))
@@ -1503,7 +1518,7 @@ impl HashInvApp {
             "{}{}",
             x.date_utc
                 .clone()
-                .or_else(|| x.date_raw.clone())
+                .or_else(|| x.date_raw.as_deref().map(crate::state::both_ends))
                 .unwrap_or_else(|| "\u{2014}".into()),
             zone
         ));
@@ -1542,7 +1557,14 @@ impl HashInvApp {
                     ui.label(egui::RichText::new(&f.title).strong());
                     ui.weak(&f.code);
                 });
-                ui.add(egui::Label::new(format!("{}: {}", tr("shows"), f.shows)).wrap());
+                ui.add(
+                    egui::Label::new(format!(
+                        "{}: {}",
+                        tr("shows"),
+                        crate::state::full_text(&f.shows)
+                    ))
+                    .wrap(),
+                );
                 ui.add(
                     egui::Label::new(
                         egui::RichText::new(format!("{}: {}", tr("not_proves"), f.not_proves))
@@ -1561,7 +1583,12 @@ impl HashInvApp {
             .show(ui, |ui| {
                 for (k, v) in m.header_rows() {
                     ui.label(tr(&k));
-                    ui.add(egui::Label::new(egui::RichText::new(v).monospace()).wrap());
+                    ui.add(
+                        egui::Label::new(
+                            egui::RichText::new(crate::state::full_text(&v)).monospace(),
+                        )
+                        .wrap(),
+                    );
                     ui.end_row();
                 }
             });
@@ -1584,8 +1611,8 @@ impl HashInvApp {
                         ui.monospace(a.index.to_string());
                         ui.label(format!(
                             "{}  ({})",
-                            crate::state::one_line(a.file_name.as_deref().unwrap_or("-")),
-                            a.content_type
+                            crate::state::both_ends(a.file_name.as_deref().unwrap_or("-")),
+                            crate::state::both_ends(&a.content_type)
                         ));
                         ui.monospace(a.size.to_string());
                         ui.monospace(&a.sha256);

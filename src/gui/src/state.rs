@@ -1187,26 +1187,44 @@ pub struct FindingText {
 /// are invisible or change the reading direction are shown as \u{FFFD}. The reports keep the full text.
 pub fn one_line(text: &str) -> String {
     const SHOWN: usize = 400;
-    let mut out: String = text
-        .chars()
-        .take(SHOWN)
-        .map(|c| match c {
-            c if c.is_control() => '\u{FFFD}',
-            '\u{061C}'
-            | '\u{200B}'
-            | '\u{200E}'
-            | '\u{200F}'
-            | '\u{2028}'..='\u{202E}'
-            | '\u{2060}'
-            | '\u{2066}'..='\u{2069}'
-            | '\u{FEFF}' => '\u{FFFD}',
-            c => c,
-        })
-        .collect();
+    let mut out: String = text.chars().take(SHOWN).map(visible).collect();
     if text.chars().nth(SHOWN).is_some() {
         out.push('\u{2026}');
     }
     out
+}
+
+/// The whole text, never cut, with the same marks: for a text whose end matters and whose label wraps.
+pub fn full_text(text: &str) -> String {
+    text.chars().map(visible).collect()
+}
+
+/// `one_line` for a text whose end matters as much as its start (a file name and its type, a server name): the middle
+/// is left out.
+pub fn both_ends(text: &str) -> String {
+    const HALF: usize = 100;
+    let n = text.chars().count();
+    if n <= 2 * HALF {
+        return full_text(text);
+    }
+    let start: String = text.chars().take(HALF).map(visible).collect();
+    let end: String = text.chars().skip(n - HALF).map(visible).collect();
+    format!("{start} \u{2026} {end}")
+}
+
+fn visible(c: char) -> char {
+    match c {
+        c if c.is_control() => '\u{FFFD}',
+        '\u{061C}'
+        | '\u{200B}'
+        | '\u{200E}'
+        | '\u{200F}'
+        | '\u{2028}'..='\u{202E}'
+        | '\u{2060}'
+        | '\u{2066}'..='\u{2069}'
+        | '\u{FEFF}' => '\u{FFFD}',
+        c => c,
+    }
 }
 
 #[cfg(test)]
@@ -1236,6 +1254,10 @@ pub(crate) mod tests {
         assert_eq!(one_line("a\u{200B}b\u{FEFF}"), "a\u{FFFD}b\u{FFFD}");
         assert_eq!(one_line("acta \u{00F1}.pdf"), "acta \u{00F1}.pdf");
         assert_eq!(one_line(&"x".repeat(5_000_000)).chars().count(), 401);
+        assert_eq!(full_text("a\nb\u{202E}c"), "a\u{FFFD}b\u{FFFD}c");
+        let name = format!("{}.pdf.exe", "x".repeat(5_000));
+        assert!(both_ends(&name).ends_with(".pdf.exe") && both_ends(&name).chars().count() < 210);
+        assert_eq!(both_ends("a\tb.pdf"), "a\u{FFFD}b.pdf");
     }
 
     #[test]

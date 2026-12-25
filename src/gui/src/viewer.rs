@@ -248,8 +248,14 @@ pub struct MessageView {
     pub files: Vec<(String, String)>,
 }
 
+/// `name <address>`. A long name is shortened, so that it cannot push the real address out of sight; the reports keep it.
 fn addr_text(a: &MailAddress) -> String {
+    const NAME: usize = 80;
     match &a.name {
+        Some(n) if n.chars().nth(NAME).is_some() => {
+            let start: String = n.chars().take(NAME).collect();
+            format!("{start}\u{2026} <{}>", a.address)
+        }
         Some(n) if !n.is_empty() => format!("{} <{}>", n, a.address),
         _ => a.address.clone(),
     }
