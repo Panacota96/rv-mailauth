@@ -496,6 +496,30 @@ mod tests {
         }
     }
 
+    /// A long display name, even one that looks like an address itself, never hides the real address.
+    #[test]
+    fn a_long_display_name_keeps_the_address() {
+        let a = MailAddress {
+            name: Some(format!(
+                "Bank Support <help@bank.example>{}",
+                "x".repeat(500)
+            )),
+            address: "someone@other.example".into(),
+            ..Default::default()
+        };
+        let shown = addr_text(&a);
+        assert!(
+            shown.ends_with("\u{2026} <someone@other.example>"),
+            "{shown}"
+        );
+        assert!(shown.chars().count() < 120, "{shown}");
+        let short = MailAddress {
+            name: Some("Ana".into()),
+            ..a
+        };
+        assert_eq!(addr_text(&short), "Ana <someone@other.example>");
+    }
+
     #[test]
     fn timeline_marks_out_of_order_gaps_and_missing_dates() {
         let h = HeaderSummary {
