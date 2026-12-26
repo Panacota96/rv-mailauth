@@ -132,7 +132,10 @@ run's `review.jsonl` ([usage-gui.md](usage-gui.md)).
 ```powershell
 rv-mailauth verify-case demo\CASE-DEMO --rehash
 # OK  case CASE-DEMO: 6 case-log entries, 16 registered items, 2 runs verified: demo/CASE-DEMO
+#     outputs: … verified of … recorded by the runs' audit logs
 #     re-hashed 16 of 16 registered items: 16 match the registry
+#     final case-log entry: #6 …
+#     note: …
 rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\logs
 # OK  156 entries, chain intact: …\audit.jsonl
 #     truncation: the final entry #156 is anchored by the case log (run_finished)

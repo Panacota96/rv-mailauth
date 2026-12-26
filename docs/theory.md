@@ -587,6 +587,7 @@ What `verify-log` prints for the three variants (real output):
 
 ```text
 original           OK  3 entries, chain intact: ./audit.jsonl                                        exit 0
+                       truncation not detectable without a timestamp or case record
 #2 edited          BROKEN  - line 2: entry_hash does not match its content (edited entry)            exit 3
 #2 deleted         BROKEN  - line 2: sequence 3 where 2 was expected (deleted or re-ordered entry)
                            - line 2: prev_entry_hash does not link to the previous entry             exit 3
@@ -644,7 +645,8 @@ the `timestamp` command re-opens a log, after verifying it.
 entry, whose `prev_entry_hash` is the `entry_hash` of the run's `run_finished` entry. `verify-log` and
 `verify-case` check it whenever it exists: chain intact, first entry anchored to **this** run's `run_finished`,
 every entry naming this run. An edited entry, a deleted one, or a review log copied next to another run is a
-failure (exit 3); the count is printed as "review logs: N entries".
+failure (exit 3); the count is printed as `review.jsonl: N entries, chain intact`
+(`verify-log`) and `review logs: N entries, chains intact` (`verify-case`).
 
 ## B14 The case folder
 
