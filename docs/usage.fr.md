@@ -119,6 +119,10 @@ Options qui changent l'analyse (toutes consignées dans `analysis_configured`) :
 | `--item-reports flagged` | Grandes boîtes aux lettres : rapports par élément seulement pour les éléments avec des constatations au-dessus d'informative |
 | `--max-message-mb`, `--max-mbox-messages`, `--worker-timeout`, `--worker-memory-mb` | Très gros messages ou boîtes aux lettres ([usage-cli.md](usage-cli.md#rv-mailauth-analyze), en anglais) |
 
+Un chemin sur un partage réseau a été écrit par la personne qui a créé l'affaire : aucun outil ne l'ouvre de lui-même.
+`verify-case` le nomme et ne l'ouvre qu'avec `--allow-network-paths`. Une exécution qui prend ses éléments dans le
+registre s'arrête et indique lequel est concerné : ajoutez ce fichier, ou son dossier, aux entrées.
+
 ### 2.4 Examen dans l'application de bureau
 
 Lancez `rv-mailauth-gui`, renseignez **Dossier de l'affaire** (ou laissez RV Hub l'ouvrir), lancez l'analyse, puis
@@ -139,8 +143,7 @@ rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\l
 #     truncation: the final entry #156 is anchored by the case log (run_finished)
 ```
 
-Après l'ouverture de deux messages dans la visionneuse, les deux commandes ajoutent une ligne : `review entries: 2
-(review.jsonl, anchored to run_finished)` pour `verify-log`, `review entries: 2` pour `verify-case`. Le `verify-case`
+Après l'ouverture de deux messages dans la visionneuse, les deux commandes ajoutent une ligne : `review.jsonl: 2 entries, chain intact` pour `verify-log`, `review logs: 2 entries, chains intact` pour `verify-case`. Le `verify-case`
 de rv-hashinv 0.3.1 accepte aussi le dossier (code d'affaire partagé ; il n'affiche pas les entrées de consultation).
 Remettez ensuite le dossier de l'affaire, le fichier de clés et son journal d'import.
 
@@ -303,7 +306,7 @@ journaux, son dossier des rapports et la copie des éléments :
 rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\logs
 # OK  156 entries, chain intact: …\audit.jsonl
 #     truncation: the final entry #156 is anchored by the case log (run_finished)
-#     review entries: 2 (review.jsonl, anchored to run_finished)
+#     review.jsonl: 2 entries, chain intact
 #     outputs: 251 verified of 251 recorded (sha256)
 # avec un horodatage, une ligne de plus par jeton, p. ex. :
 #     timestamp 2026-11-12T11:52:14Z by http://timestamp.digicert.com covers entry #137: TSA signature valid (signer: …); chain not checked (…)
@@ -311,11 +314,12 @@ rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\l
 #     not re-hashed: logs/timestamp-00137.tsr (RFC 3161 token: checked by the timestamp verification)
 ```
 
-La ligne `truncation:` dit ce qui garantit la longueur du journal ; `review entries` compte les messages ouverts dans
+La ligne `truncation:` dit ce qui garantit la longueur du journal ; `review.jsonl` compte les messages ouverts dans
 la visionneuse de la GUI après l'exécution (un `review.jsonl` modifié, ou copié d'une autre exécution, rend le journal
-`BROKEN`). Une exécution autonome horodatée affiche
+`BROKEN`). Une exécution autonome horodatée affiche, avec `--tsa-ca`,
 `truncation: entries up to #137 are anchored by the RFC 3161 timestamp (timestamp-00137.json); 3 entries after it
-(timestamp_obtained, statistics_report_written, run_finished) cannot be proven complete` ; une exécution autonome sans
+(timestamp_obtained, statistics_report_written, run_finished) cannot be proven complete` ; sans `--tsa-ca` elle affiche
+`truncation not excluded`, car n'importe qui peut créer un horodatage ; une exécution autonome sans
 horodatage affiche `truncation not detectable without a timestamp or case record`. Un journal plus court que ce
 qu'indiquent son horodatage ou la trace de l'affaire est `BROKEN` (`truncated: …`, code de sortie 3).
 

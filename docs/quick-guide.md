@@ -311,7 +311,7 @@ belongs to another case or an unknown evidence id.
 **What it writes:** nothing. It only reads.
 
 **How to read the result:** `OK` (exit code 0) means that no entry was edited, deleted or re-ordered, that each
-timestamp token matches, that the review log (messages opened in the viewer, `review entries: N`) is intact, and that
+timestamp token matches, that the review log (messages opened in the viewer, `review.jsonl: N entries`) is intact, and that
 each report, `headers.json`, `dkim.json`, `hashes.csv` and `environment.json` still has the digest the log recorded.
 The `truncation` line says what anchors the end of the log: a run without a timestamp and outside a case folder cannot
 prove that no entry was removed from its end. `BROKEN` (exit code 3) lists one problem per line. Exit code 1 means
@@ -331,6 +331,8 @@ that the log or the `--tsa-ca` file cannot be read. Revocation of the TSA certif
    OK  case CASE-2026-014: 8 case-log entries, 16 registered items, 3 runs verified: cases\CASE-2026-014
        outputs: 463 verified of 463 recorded by the runs' audit logs
        re-hashed 16 of 16 registered items: 16 match the registry
+       final case-log entry: #8 9f2c…
+       note: a case whose logs were all rewritten, or cut at the end with their run folders, cannot be told from an original: compare the final hash with a copy kept elsewhere
    ```
 
 **What it writes:** nothing. It only reads.
@@ -338,7 +340,10 @@ that the log or the `--tsa-ca` file cannot be read. Revocation of the TSA certif
 **How to read the result:** `OK` (exit code 0) means that the case log, the registry, every run's audit log and review
 log (of every Rakvor tool) and the runs' recorded outputs are intact, and (with `--rehash`) that every reachable
 registered item still matches the registry. Warnings (for example a run still in progress) are printed but do not fail
-the check. `BROKEN` (exit code 3) lists each failed check. Exit code 1 means that the folder is not a case folder (no
+the check. A run folder that the case log does not announce, or a finished run whose end
+is missing there, is a problem too. Items registered on a network path are named, not opened, unless you add
+`--allow-network-paths`: whoever made the case wrote that path. Add
+`--tsa-ca <CA bundle>` to check who issued the timestamps too; without it, that is a warning. `BROKEN` (exit code 3) lists each failed check. Exit code 1 means that the folder is not a case folder (no
 `case.json`).
 
 ## Task 5: Add the timestamp after offline work
@@ -363,7 +368,7 @@ the check. `BROKEN` (exit code 3) lists each failed check. Exit code 1 means tha
    ```text
    OK  15 entries, chain intact: offline\logs\20261126T214959Z-2bd532\audit.jsonl
        timestamp 2026-11-26T21:50:08Z by http://timestamp.digicert.com covers entry #14: TSA signature valid (signer: CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1,O=DigiCert\, Inc.,C=US); chain not checked (pass --tsa-ca <CA bundle> to validate it)
-       truncation: entries up to #14 are anchored by the RFC 3161 timestamp (timestamp-00014.json); 1 entry after it (timestamp_obtained) cannot be proven complete
+       truncation not excluded: the timestamp's authority was not checked against a trusted list (use --tsa-ca)
        outputs: 18 verified of 19 recorded (sha256), 1 skipped
        not re-hashed: logs/timestamp-00014.tsr (RFC 3161 token: checked by the timestamp verification)
    ```

@@ -156,6 +156,7 @@ The full list, with owners and remedies: [docs/admissibility.md](docs/admissibil
 | [docs/theory.md](docs/theory.md) | Why each step works: Part A in plain language (DKIM, body hash, key rotation, Received headers, BEC), Part B for experts |
 | [docs/reports.md](docs/reports.md) | Report kinds, per-message outputs, the findings catalogue, JSON schemas |
 | [docs/admissibility.md](docs/admissibility.md) | Colombia, France/EU, ISO/IEC and US/UK requirements mapped to the tool, gaps, examiner checklist (**draft pending a lawyer's review**) |
+| [docs/contracts.md](docs/contracts.md) | The formats shared by all Rakvor tools: who writes each file, who reads it, rules for both |
 | [docs/case-folder.md](docs/case-folder.md) | Shared case folder: registry, case log, analysis role, `verify-case` |
 | [docs/forensic-audit.md](docs/forensic-audit.md) | Audit trail, hash chain, timestamps, signed reports, actions recorded |
 | [docs/architecture.md](docs/architecture.md) | How the engine, the worker, the CLI and the GUI fit together |

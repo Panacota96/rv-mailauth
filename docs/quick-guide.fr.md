@@ -321,7 +321,7 @@ d'élément inconnu.
 
 **Comment lire le résultat :** `OK` (code de sortie 0) signifie qu'aucune entrée n'a été modifiée, supprimée ni
 réordonnée, que chaque jeton d'horodatage correspond, que le journal de consultation (les messages ouverts dans la
-visionneuse, `review entries: N`) est intact, et que chaque rapport, `headers.json`, `dkim.json`, `hashes.csv` et
+visionneuse, `review.jsonl: N entries`) est intact, et que chaque rapport, `headers.json`, `dkim.json`, `hashes.csv` et
 `environment.json` ont toujours l'empreinte consignée par le journal. La ligne `truncation` dit ce qui ancre la fin du
 journal : une exécution sans horodatage et hors d'un dossier de l'affaire ne peut pas prouver qu'aucune entrée n'a été
 retirée de sa fin. `BROKEN` (code de sortie 3) liste un problème par ligne. Le code de sortie 1 signifie que le journal
@@ -341,6 +341,8 @@ ou le fichier `--tsa-ca` ne peut pas être lu. La révocation du certificat de l
    OK  case CASE-2026-014: 8 case-log entries, 16 registered items, 3 runs verified: cases\CASE-2026-014
        outputs: 463 verified of 463 recorded by the runs' audit logs
        re-hashed 16 of 16 registered items: 16 match the registry
+       final case-log entry: #8 9f2c…
+       note: a case whose logs were all rewritten, or cut at the end with their run folders, cannot be told from an original: compare the final hash with a copy kept elsewhere
    ```
 
 **Ce qu'elle écrit :** rien. Elle lit seulement.
@@ -349,7 +351,10 @@ ou le fichier `--tsa-ca` ne peut pas être lu. La révocation du certificat de l
 d'audit et le journal de consultation de chaque exécution (de chaque outil Rakvor) et les sorties consignées des
 exécutions sont intacts et (avec `--rehash`) que chaque élément enregistré accessible correspond toujours au registre.
 Les avertissements (par exemple une exécution encore en cours) sont affichés mais ne font pas échouer le contrôle.
-`BROKEN` (code de sortie 3) liste chaque contrôle en échec. Le code de sortie 1 signifie que le dossier n'est pas un
+Un dossier d'exécution que le journal de l'affaire n'annonce pas, ou une exécution terminée
+dont la fin y manque, est aussi un problème. Les éléments enregistrés sur un chemin réseau sont nommés, pas ouverts,
+sauf si vous ajoutez `--allow-network-paths` : ce chemin a été écrit par la personne qui a créé l'affaire. Ajoutez
+`--tsa-ca <fichier de CA>` pour vérifier aussi qui a émis les horodatages ; sans lui, c'est un avertissement. `BROKEN` (code de sortie 3) liste chaque contrôle en échec. Le code de sortie 1 signifie que le dossier n'est pas un
 dossier d'affaire (pas de `case.json`).
 
 ## Tâche 5 : Ajouter l'horodatage après un travail hors ligne
@@ -375,7 +380,7 @@ dossier d'affaire (pas de `case.json`).
    ```text
    OK  15 entries, chain intact: offline\logs\20261126T214959Z-2bd532\audit.jsonl
        timestamp 2026-11-26T21:50:08Z by http://timestamp.digicert.com covers entry #14: TSA signature valid (signer: CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1,O=DigiCert\, Inc.,C=US); chain not checked (pass --tsa-ca <CA bundle> to validate it)
-       truncation: entries up to #14 are anchored by the RFC 3161 timestamp (timestamp-00014.json); 1 entry after it (timestamp_obtained) cannot be proven complete
+       truncation not excluded: the timestamp's authority was not checked against a trusted list (use --tsa-ca)
        outputs: 18 verified of 19 recorded (sha256), 1 skipped
        not re-hashed: logs/timestamp-00014.tsr (RFC 3161 token: checked by the timestamp verification)
    ```

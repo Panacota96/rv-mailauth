@@ -318,7 +318,7 @@ uso, por ejemplo una carpeta que pertenece a otro caso o un ID de evidencia desc
 **Qué escribe:** nada. Solo lee.
 
 **Cómo leer el resultado:** `OK` (código de salida 0) significa que ninguna entrada se editó, borró ni reordenó, que
-cada token de sello de tiempo coincide, que el log de revisión (los mensajes abiertos en el visor, `review entries: N`)
+cada token de sello de tiempo coincide, que el log de revisión (los mensajes abiertos en el visor, `review.jsonl: N entries`)
 está intacto, y que cada informe, `headers.json`, `dkim.json`, `hashes.csv` y `environment.json` conservan el hash que
 registró el log. La línea `truncation` dice qué ancla el final del log: una ejecución sin sello de tiempo y fuera de
 una carpeta del caso no puede demostrar que no se quitó ninguna entrada de su final. `BROKEN` (código de salida 3)
@@ -341,6 +341,8 @@ revocación del certificado de la TSA nunca se comprueba.
    OK  case CASE-2026-014: 8 case-log entries, 16 registered items, 3 runs verified: cases\CASE-2026-014
        outputs: 463 verified of 463 recorded by the runs' audit logs
        re-hashed 16 of 16 registered items: 16 match the registry
+       final case-log entry: #8 9f2c…
+       note: a case whose logs were all rewritten, or cut at the end with their run folders, cannot be told from an original: compare the final hash with a copy kept elsewhere
    ```
 
 **Qué escribe:** nada. Solo lee.
@@ -348,7 +350,10 @@ revocación del certificado de la TSA nunca se comprueba.
 **Cómo leer el resultado:** `OK` (código de salida 0) significa que el log del caso, el registro, el log de auditoría y
 el log de revisión de cada ejecución (de cada herramienta Rakvor) y las salidas registradas de las ejecuciones están
 intactos y (con `--rehash`) que cada elemento registrado accesible sigue coincidiendo con el registro. Los avisos (por
-ejemplo, una ejecución todavía en curso) se imprimen pero no hacen fallar la comprobación. `BROKEN` (código de salida
+ejemplo, una ejecución todavía en curso) se imprimen pero no hacen fallar la comprobación. También es un problema una carpeta de ejecución que el log del caso no anuncia, o una ejecución terminada
+cuyo final falta allí. Los elementos registrados en una ruta de red se nombran, no se abren, salvo que añada
+`--allow-network-paths`: esa ruta la escribió quien creó el caso. Añada
+`--tsa-ca <archivo de CA>` para comprobar también quién emitió los sellos de tiempo; sin él, es una advertencia. `BROKEN` (código de salida
 3) lista cada comprobación fallida. El código de salida 1 significa que la carpeta no es una carpeta de caso (no tiene
 `case.json`).
 
@@ -374,7 +379,7 @@ ejemplo, una ejecución todavía en curso) se imprimen pero no hacen fallar la c
    ```text
    OK  15 entries, chain intact: offline\logs\20261126T214959Z-2bd532\audit.jsonl
        timestamp 2026-11-26T21:50:08Z by http://timestamp.digicert.com covers entry #14: TSA signature valid (signer: CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1,O=DigiCert\, Inc.,C=US); chain not checked (pass --tsa-ca <CA bundle> to validate it)
-       truncation: entries up to #14 are anchored by the RFC 3161 timestamp (timestamp-00014.json); 1 entry after it (timestamp_obtained) cannot be proven complete
+       truncation not excluded: the timestamp's authority was not checked against a trusted list (use --tsa-ca)
        outputs: 18 verified of 19 recorded (sha256), 1 skipped
        not re-hashed: logs/timestamp-00014.tsr (RFC 3161 token: checked by the timestamp verification)
    ```

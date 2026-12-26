@@ -119,6 +119,10 @@ Opciones que cambian el análisis (todas se registran en `analysis_configured`):
 | `--item-reports flagged` | Buzones grandes: informes por elemento solo para los elementos con hallazgos por encima de informativo |
 | `--max-message-mb`, `--max-mbox-messages`, `--worker-timeout`, `--worker-memory-mb` | Mensajes o buzones muy grandes ([usage-cli.md](usage-cli.md#rv-mailauth-analyze), en inglés) |
 
+Una ruta en una carpeta compartida de red la escribió quien creó el caso, así que ninguna herramienta la abre por sí
+sola. `verify-case` la nombra y solo la abre con `--allow-network-paths`. Una ejecución que toma su evidencia del
+registro se detiene y dice de qué elemento se trata: agregue ese archivo, o su carpeta, a las entradas.
+
 ### 2.4 Revisión en la aplicación de escritorio
 
 Inicie `rv-mailauth-gui`, complete **Carpeta del caso** (o deje que RV Hub la abra), ejecute y luego abra cualquier
@@ -138,8 +142,7 @@ rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\l
 #     truncation: the final entry #156 is anchored by the case log (run_finished)
 ```
 
-Después de abrir dos mensajes en el visor, los dos comandos agregan una línea: `review entries: 2 (review.jsonl,
-anchored to run_finished)` para `verify-log`, `review entries: 2` para `verify-case`. El `verify-case` de rv-hashinv
+Después de abrir dos mensajes en el visor, los dos comandos agregan una línea: `review.jsonl: 2 entries, chain intact` para `verify-log`, `review logs: 2 entries, chains intact` para `verify-case`. El `verify-case` de rv-hashinv
 0.3.1 también acepta la carpeta (código de caso compartido; no imprime las entradas de revisión). Luego entregue la
 carpeta del caso, el archivo de claves y su log de importación.
 
@@ -302,7 +305,7 @@ carpeta de informes y la copia de la evidencia:
 rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\logs
 # OK  156 entries, chain intact: …\audit.jsonl
 #     truncation: the final entry #156 is anchored by the case log (run_finished)
-#     review entries: 2 (review.jsonl, anchored to run_finished)
+#     review.jsonl: 2 entries, chain intact
 #     outputs: 251 verified of 251 recorded (sha256)
 # con sello de tiempo, una línea más por token, p. ej.:
 #     timestamp 2026-11-12T11:52:14Z by http://timestamp.digicert.com covers entry #137: TSA signature valid (signer: …); chain not checked (…)
@@ -310,11 +313,13 @@ rv-mailauth verify-log demo\CASE-DEMO\runs\rv-mailauth\20261112T121910Z-2c3dd5\l
 #     not re-hashed: logs/timestamp-00137.tsr (RFC 3161 token: checked by the timestamp verification)
 ```
 
-La línea `truncation:` dice qué respalda la longitud del log; `review entries` cuenta los mensajes abiertos en el visor
+La línea `truncation:` dice qué respalda la longitud del log; `review.jsonl` cuenta los mensajes abiertos en el visor
 de la GUI después de la ejecución (un `review.jsonl` editado, o copiado de otra ejecución, deja el log en `BROKEN`).
-Una ejecución independiente con sello de tiempo imprime
+Una ejecución independiente con sello de tiempo y
+`--tsa-ca` imprime
 `truncation: entries up to #137 are anchored by the RFC 3161 timestamp (timestamp-00137.json); 3 entries after it
-(timestamp_obtained, statistics_report_written, run_finished) cannot be proven complete`; una ejecución independiente
+(timestamp_obtained, statistics_report_written, run_finished) cannot be proven complete`; sin `--tsa-ca` imprime
+`truncation not excluded`, porque cualquiera puede crear un sello de tiempo; una ejecución independiente
 sin sello de tiempo imprime `truncation not detectable without a timestamp or case record`. Un log más corto que lo
 que dicen su sello de tiempo o el registro del caso es `BROKEN` (`truncated: …`, código de salida 3).
 

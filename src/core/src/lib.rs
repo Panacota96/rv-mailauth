@@ -12,6 +12,7 @@ pub mod analyzer;
 pub mod audit;
 pub mod bec;
 pub mod case;
+pub mod casepath;
 pub mod dkim;
 pub mod dnsfetch;
 pub mod env;
