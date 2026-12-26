@@ -162,6 +162,7 @@ La lista completa, con responsables y remedios: [docs/admissibility.md](docs/adm
 | [docs/theory.md](docs/theory.md) | Por qué funciona cada paso: parte A en lenguaje sencillo (DKIM, hash del cuerpo, rotación de claves, cabeceras Received, BEC), parte B para expertos (en inglés) |
 | [docs/reports.md](docs/reports.md) | Tipos de informe, salidas por mensaje, el catálogo de hallazgos, los esquemas JSON (en inglés) |
 | [docs/admissibility.md](docs/admissibility.md) | Requisitos de Colombia, Francia/UE, ISO/IEC y EE. UU./Reino Unido frente a la herramienta, brechas, lista de control del perito (**borrador pendiente de revisión por un abogado**; en inglés) |
+| [docs/contracts.md](docs/contracts.md) | Los formatos que comparten todas las herramientas Rakvor: quién escribe cada archivo, quién lo lee y las reglas para ambos (en inglés) |
 | [docs/case-folder.md](docs/case-folder.md) | Carpeta de caso compartida: registro, log del caso, papel de análisis, `verify-case` (en inglés) |
 | [docs/forensic-audit.md](docs/forensic-audit.md) | Pista de auditoría, cadena de hashes, sellos de tiempo, informes firmados, acciones registradas (en inglés) |
 | [docs/architecture.md](docs/architecture.md) | Cómo encajan el motor, el proceso de análisis, la CLI y la GUI (en inglés) |

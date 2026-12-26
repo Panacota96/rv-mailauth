@@ -722,7 +722,7 @@ impl GuiState {
             if self.inputs.is_empty() && rv_mailauth_core::run::case_has_no_evidence(&dir) {
                 return Err(self.tr("case_without_evidence"));
             }
-            if case_id.is_none() && !dir.join("case.json").exists() {
+            if case_id.is_none() && std::fs::symlink_metadata(dir.join("case.json")).is_err() {
                 return Err(self.tr("new_case_needs_id"));
             }
             case::preflight(

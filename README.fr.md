@@ -164,6 +164,7 @@ La liste complète, avec les responsables et les remèdes : [docs/admissibility.
 | [docs/theory.md](docs/theory.md) | Pourquoi chaque étape fonctionne : partie A en langage simple (DKIM, empreinte du corps, rotation des clés, en-têtes Received, BEC), partie B pour les experts (en anglais) |
 | [docs/reports.md](docs/reports.md) | Types de rapport, sorties par message, catalogue des constatations, schémas JSON (en anglais) |
 | [docs/admissibility.md](docs/admissibility.md) | Exigences de la Colombie, de la France/UE, de l'ISO/IEC et des États-Unis/Royaume-Uni rapportées à l'outil, écarts, liste de contrôle de l'expert (**brouillon en attente de la relecture d'un avocat** ; en anglais) |
+| [docs/contracts.md](docs/contracts.md) | Les formats communs à tous les outils Rakvor : qui écrit chaque fichier, qui le lit et les règles pour les deux (en anglais) |
 | [docs/case-folder.md](docs/case-folder.md) | Dossier d'affaire partagé : registre, journal de l'affaire, rôle d'analyse, `verify-case` (en anglais) |
 | [docs/forensic-audit.md](docs/forensic-audit.md) | Piste d'audit, chaîne d'empreintes, horodatages, rapports signés, actions consignées (en anglais) |
 | [docs/architecture.md](docs/architecture.md) | Comment s'assemblent le moteur, le processus d'analyse, la CLI et la GUI (en anglais) |
