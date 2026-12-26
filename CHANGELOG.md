@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Entries are generated from
 [Conventional Commits](https://www.conventionalcommits.org/) by release-please and reviewed by a human.
 
+## [0.4.1](https://github.com/Panacota96/rv-mailauth/compare/v0.4.0...v0.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* check a case the same way in every tool ([#38](https://github.com/Panacota96/rv-mailauth/issues/38)) ([e2ae5fb](https://github.com/Panacota96/rv-mailauth/commit/e2ae5fbacf5154ff3f3d8543db2c8b95d7d0cd7b))
+* **gui:** end the audit log when the window closes during a run ([#34](https://github.com/Panacota96/rv-mailauth/issues/34)) ([4c45578](https://github.com/Panacota96/rv-mailauth/commit/4c455781d72a9de71770453de9071980b7871793))
+* name serious findings, keep results visible and protect evidence folders ([#37](https://github.com/Panacota96/rv-mailauth/issues/37)) ([a7e9f64](https://github.com/Panacota96/rv-mailauth/commit/a7e9f64487d53ea70df5907847e6fb729659eec2))
+
 ## [0.4.0](https://github.com/Panacota96/rv-mailauth/compare/v0.3.4...v0.4.0) (2026-12-23)
 
 
