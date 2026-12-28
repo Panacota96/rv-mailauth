@@ -46,7 +46,7 @@ rsa = { version = "0.9", features = ["sha2"] }
 sha2-legacy = { package = "sha2", version = "0.10" }
 # Email parsing and offline DKIM/ARC verification (rv-mailauth). mail-auth without its default aws-lc
 # backend (a C build): pure-Rust RustCrypto verification; hickory is only used in --online mode.
-mail-parser = "=1.0.1"
+mail-parser = "=1.0.6"
 mail-auth = { version = "=0.15.1", default-features = false, features = ["rust-crypto", "dns-hickory", "arc"] }
 cfb = "0.15"
 unicode-security = "0.1"
