@@ -48,7 +48,7 @@ sha2-legacy = { package = "sha2", version = "0.10" }
 # backend (a C build): pure-Rust RustCrypto verification; hickory is only used in --online mode.
 mail-parser = "=1.0.1"
 mail-auth = { version = "=0.15.1", default-features = false, features = ["rust-crypto", "dns-hickory", "arc"] }
-cfb = "0.15"
+cfb = "0.17"
 unicode-security = "0.1"
 idna = "1"
 tokio = { version = "1", default-features = false, features = ["rt"] }
